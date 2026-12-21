@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 아기 70일 가정 축복 챌린지</title>
+<meta name="claude:search" content="영아 자녀를 둔 가정이 원하는 날 시작해 70일 동안 하루 3분 가정예배를 드리는 챌린지 습관판이에요. 시작일을 직접 고르면 70일 중 며칠째인지 세어 주고, 날마다 말씀·아기에게 한마디·몸짓·축복기도를 보여 줘요. 인스타 스토리에 올릴 인증 카드도 만들어 줘요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAF9F5,#1C1A18);--paper:light-dark(#FFFFFF,#272421);--ink:light-dark(#141413,#F2EEE6);--soft:light-dark(#7A776E,#B5B0A5);--line:light-dark(#E6E2D8,#3E3A35);--acc:#D97757;--accbg:light-dark(#FBEDE6,#3A2A23);--band:light-dark(#F3E6DA,#2B2520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+header{background:var(--band);padding:24px 16px 28px}
+.in{max-width:680px;margin:0 auto}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0;font-weight:900;letter-spacing:-1px}
+.vs{margin:10px 0 0;font-weight:700}
+.vs small{display:block;color:var(--soft);font-size:13px}
+.ring{width:112px;height:112px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:30px;font-weight:900;line-height:1}
+.ring b small{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-top:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pills span{background:var(--paper);border-radius:999px;padding:5px 14px;font-weight:800;font-size:14px}
+main{max-width:680px;margin:0 auto;padding:0 16px 48px}
+section{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;margin-top:18px;position:relative}
+h2{font-size:22px;margin:0 0 4px;font-weight:900}
+.sub{color:var(--soft);font-size:14px;margin:0 0 12px;font-weight:600}
+.date{color:var(--acc);font-weight:800;font-size:14px}
+.steps{display:grid;gap:10px;margin-top:12px}
+.step:disabled,.nm:disabled{opacity:.55;cursor:default}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px;font:inherit;color:inherit;cursor:pointer;min-height:64px}
+.step b{font-size:18px}
+.step small{display:block;color:var(--soft);font-weight:700;font-size:13px}
+.box{width:40px;height:40px;border:3px solid var(--line);border-radius:12px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff}
+.step.on{border-color:var(--acc);background:var(--accbg)}
+.step.on .box{background:var(--acc);border-color:var(--acc)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px 56px}
+.nm{min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;font-size:14px;padding:4px 14px;cursor:pointer}
+.nm.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.stamp{position:absolute;right:16px;top:14px;width:92px;height:92px;border:5px solid var(--acc);border-radius:50%;display:grid;place-items:center;color:var(--acc);font-weight:900;font-size:22px;transform:rotate(-14deg) scale(0);opacity:0;transition:.35s cubic-bezier(.3,1.6,.5,1);background:color-mix(in srgb,var(--paper) 75%,transparent);pointer-events:none}
+.stamp.on{transform:rotate(-14deg) scale(1);opacity:1}
+.msg{margin-top:12px;font-weight:800;color:var(--acc);min-height:1.5em}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;padding:8px 16px;cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-h .btn{padding:6px 14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.wd{text-align:center;font-size:13px;font-weight:800;color:var(--soft)}
+.d{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);background:none;display:grid;place-items:center;font:inherit;font-size:14px;font-weight:800;color:var(--soft);cursor:pointer;padding:0}
+.d.done{border:0;background:var(--acc);color:#fff}
+.d.today{outline:3px solid var(--ink);outline-offset:1px}
+.d.fut{opacity:.4;cursor:default}
+.d.blank{border:0;cursor:default}
+.fam{border-top:2px dashed var(--line);padding:12px 0}
+.fam:first-of-type{border-top:0}
+.fam b{font-size:17px}
+.fam p{margin:4px 0 0;color:var(--soft);font-weight:600;font-size:14px;white-space:pre-wrap}
+dialog{border:0;border-radius:22px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0006}
+dialog form{padding:20px}
+label{display:block;font-weight:800;margin-top:12px}
+input,textarea{font:inherit;font-size:16px;min-height:44px;width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper);color:var(--ink)}
+textarea{min-height:64px}
+fieldset{border:2px solid var(--line);border-radius:14px;margin-top:14px;padding:4px 12px 12px}
+legend{font-weight:900;padding:0 6px}
+.note{font-size:13px;color:var(--soft);margin-top:12px;font-weight:600}
+@media(max-width:480px){.ring{width:92px;height:92px}.ring b{font-size:24px}.cal{gap:4px}.d{font-size:12px}.names{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.stamp{transition:none}}
+.dc{border-top:10px solid var(--tc,#F7C9C0)}
+.dn{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dn .btn{padding:6px 14px}
+.dl{font-weight:900;color:var(--acc);font-size:15px;text-align:center}
+.th{display:inline-block;border-radius:10px;padding:3px 12px;font-weight:900;font-size:14px;color:#3A2E28;margin-top:10px}
+.vb{background:var(--accbg);border-radius:16px;padding:14px 16px;margin-top:12px}
+.vb small{display:block;color:var(--soft);font-weight:800;font-size:13px}
+.vb p{margin:6px 0 0;font-size:19px;font-weight:800;line-height:1.5}
+.pr{margin-top:14px}
+.pr small{display:block;color:var(--acc);font-weight:900;font-size:13px}
+.pr p{margin:4px 0 0;font-size:17px;font-weight:600}
+.pr.kid p{font-size:20px;font-weight:900}
+details{margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:900;min-height:32px}
+details p{margin:6px 0 0;font-size:15px;color:var(--ink)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:28px;font-weight:900}
+.hidden{display:none!important}
+.setup h2{font-size:26px}
+.setup input[type=date]{max-width:260px}
+.story{background:#FAF9F5;color:#141413;border-radius:24px;padding:26px 22px;border:2px solid #E6E2D8;text-align:center;position:relative;overflow:hidden}
+.story .tp{display:inline-block;background:#D97757;color:#fff;border-radius:999px;padding:4px 14px;font-weight:900;font-size:14px}
+.story .fn{margin:14px 0 0;font-size:20px;font-weight:900;color:#7A5A48}
+.story .big{margin:4px 0 0;font-size:44px;line-height:1.15;font-weight:900;letter-spacing:-1.5px}
+.story .big em{font-style:normal;color:#D97757}
+.story .ok{margin:10px 0 0;font-size:18px;font-weight:800}
+.story .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.story .chips span{background:#FBEDE6;color:#B45A3C;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:300px;margin:18px auto 0}
+.dots i{aspect-ratio:1;border-radius:50%;border:2px dashed #D9D3C6}
+.dots i.y{background:#D97757;border:0}
+.dots i.t{outline:2px solid #141413;outline-offset:1px}
+.story .sw{margin:18px 0 0;background:#fff;border-radius:16px;padding:12px 14px;font-weight:800;font-size:16px;line-height:1.5}
+.story .sw small{display:block;color:#7A776E;font-size:12px;font-weight:800}
+.story .tag{margin:16px 0 0;font-weight:900;color:#7A5A48;font-size:15px}
+#full{border:0;padding:0;max-width:none;width:100%;height:100%;max-height:none;background:#FAF9F5}
+#full .story{border:0;border-radius:0;min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:40px 24px}
+#full .story .big{font-size:56px}
+#full .hint{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:12px;color:#7A776E;font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px}
+.tabs button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.err{color:#B3412A;font-weight:800;min-height:1.4em;margin-top:8px}
+.sync{font-size:13px;color:var(--soft);font-weight:700}
+.linkbtn{background:none;border:0;color:var(--soft);font:inherit;font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+</style></head><body>
+<header><div class="in">
+ <div><h1>우리 아기<br>70일 가정 축복 챌린지</h1>
+ <p class="vs">“내가 너를 지명하여 불렀나니 너는 내 것이라”<small>이사야 43:1</small></p>
+ <div class="pills"><span id="st-day">시작 전</span><span id="st-fam">우리 집</span></div></div>
+ <div class="ring" aria-label="70일 중 함께한 날"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="14"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#D97757" stroke-width="14" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/></svg><b><span id="cnt">0</span><small>/ 70일</small></b></div>
+</div></header>
+<main>
+ <section class="setup hidden" id="login">
+  <h2 id="lg-title">처음이세요? 아이디로 시작해요</h2>
+  <div class="tabs" role="tablist"><button type="button" class="on" id="tab-new">처음 시작</button><button type="button" id="tab-old">다시 들어오기</button></div>
+  <p class="sub" id="lg-sub">인스타 아이디와 숫자 4자리만 정하면 돼요. 폰을 바꿔도 같은 아이디로 들어오면 기록이 그대로 이어져요.</p>
+  <form id="lgform">
+   <label for="lg-ig">인스타 아이디</label><input id="lg-ig" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="예: hani_family">
+   <label for="lg-pin">비밀번호 (숫자 4자리)</label><input id="lg-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" placeholder="••••">
+   <div class="btns"><button class="btn main" type="submit" id="lg-go">시작하기</button></div>
+   <p class="err" id="lg-err" aria-live="polite"></p>
+  </form>
+  <p class="note">체크한 날짜와 적어 주신 가정 이름·기도제목은 하니(@haeny_1004)만 볼 수 있어요. 40일 인증을 확인하고 이름 불러 기도하는 데만 써요.</p>
+ </section>
+ <section class="setup hidden" id="setup">
+  <h2>우리 집은 언제 시작할까요?</h2>
+  <p class="sub">원하는 날을 첫날로 고르면 그날부터 70일을 세어 드려요. 오늘이어도, 다음 주 월요일이어도 괜찮아요. 언제 시작해도 늦지 않아요.</p>
+  <label for="sd">시작하는 날 (1일째)</label><input type="date" id="sd">
+  <label for="sn">우리 가정 이름 (선택)</label><input id="sn" placeholder="예: 하니네">
+  <div class="btns"><button class="btn main" id="go">이 날부터 시작할게요</button></div>
+  <p class="note">아기가 어린이집에 다니든 집에 있든, 하루 중 편한 때 3분이면 돼요.</p>
+ </section>
+ <div id="app">
+ <section class="dc" id="dc">
+  <div class="dn"><button class="btn" id="dprev" aria-label="전날 내용">‹</button><span class="dl" id="dlab"></span><button class="btn" id="dnext" aria-label="다음 날 내용">›</button></div>
+  <div id="dbody"></div>
+ </section>
+ <section aria-live="polite">
+  <div class="stamp" id="stamp">아멘</div>
+  <span class="date" id="today-date"></span>
+  <h2>오늘의 3분 예배</h2>
+  <p class="sub" id="range"></p>
+  <div class="steps" id="steps"></div>
+  <p class="msg" id="msg"></p>
+ </section>
+ <section>
+  <h2>스토리에 나누기</h2>
+  <p class="sub">아래 카드를 화면 캡처해서 인스타 스토리에 올려 주세요. 올릴 때 @haeny_1004 를 태그해 주시면 하니가 이름 불러 같이 기도할게요. 얼굴 말고 손이나 성경만 찍어도 좋아요.</p>
+  <div class="story" id="story"></div>
+  <div class="btns"><button class="btn main" id="big">캡처용 크게 보기</button><button class="btn" id="copy">스토리 문구 복사</button></div>
+ </section>
+ <section>
+  <div class="cal-h"><button class="btn" id="prev" aria-label="이전 달">‹</button><h2 id="cal-title"></h2><button class="btn" id="next" aria-label="다음 달">›</button></div>
+  <p class="sub">예배드린 날은 주황색이 돼요. 70일 안의 지난 날을 눌러 체크하거나 지울 수 있어요.</p>
+  <div class="cal" id="cal"></div>
+ </section>
+ <section>
+  <h2>우리 집 식구와 기도제목</h2>
+  <p class="sub">이름을 적어 두면 축복기도 칸에 이름 버튼이 생겨요.</p>
+  <div id="fams"></div>
+  <div class="btns"><button class="btn" id="set-btn">이름·기도제목·시작일 바꾸기</button></div>
+ </section>
+ <p class="note">아기가 울거나 먼저 잠든 날, 못 한 날도 괜찮아요. 빠진 날이 있어도 다시 이어 가면 돼요.<br>기록은 하니(@haeny_1004)만 볼 수 있어요. 다른 폰에서도 같은 아이디로 들어오면 그대로 이어져요.</p>
+ <p class="note"><span class="sync" id="sync"></span><br><span id="who"></span> <button class="linkbtn" id="logout" type="button">로그아웃</button></p>
+ </div>
+</main>
+<dialog id="dlg"><form id="setform" method="dialog">
+ <h2>우리 집 설정</h2>
+ <label for="fn">가정 이름</label><input id="fn" placeholder="예: 하니네">
+ <label for="fm">식구 이름</label><input id="fm" placeholder="예: 엄마, 아빠, 아기 이름 (쉼표로 나눠 적기)">
+ <label for="fp">기도제목</label><textarea id="fp" placeholder="나누고 싶은 만큼만"></textarea>
+ <label for="fs">시작한 날 (1일째)</label><input type="date" id="fs">
+ <p class="note">시작일을 바꿔도 체크한 기록은 날짜 그대로 남아요.</p>
+ <div class="btns"><button class="btn main" type="submit">저장</button><button class="btn" type="button" id="cancel">닫기</button></div>
+</form></dialog>
+<dialog id="full"><div class="story" id="story2"></div><p class="hint">화면을 캡처해 스토리에 올려 주세요 · 화면을 누르면 닫혀요</p></dialog>
+<script>
+{
+const STEPS=[
+ {id:'praise',t:'찬양 한 곡',s:'안고 흔들며, 손뼉 치며 불러 줘요'},
+ {id:'word',t:'말씀 한 줄',s:'아기 눈 보며 한 구절 읽어 줘요'},
+ {id:'pray',t:'이름 불러 축복기도',s:'머리에 손 얹고 이름을 불러 줘요'},
+ {id:'hug',t:'꼭 안고 “사랑해”',s:'하나님도 너를 사랑하셔, 한마디면 돼요'}];
+const KEY='baby-family-challenge70-v1',TOTAL=70;
+let S={start:'',days:{},fam:{name:'',members:'',prayer:''}};
+const SB=window.supabase?window.supabase.createClient('https://csyyygamfimtzzyvxsti.supabase.co','sb_publishable_8XIro-VgTZJArtJw4byWsQ_eouAnYBY'):null;
+const FN='https://csyyygamfimtzzyvxsti.supabase.co/functions/v1/signup';
+const PW=p=>'haeny70-'+p;
+const MAIL=ig=>ig+'@ig.haeny70.app';
+let USER=null,IG='',timer=null,saving=false,again=false;
+const LK=()=>KEY+':'+(USER?USER.id:'');
+function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LK()));if(r&&r.days)return r}catch(e){}return null}
+const setSync=t=>{const e=document.getElementById('sync');if(e)e.textContent=t};
+async function push(){
+ if(!USER||!SB)return;
+ if(saving){again=true;return}
+ saving=true;
+ const {error}=await SB.from('families').upsert({user_id:USER.id,app:'baby70',ig:IG,fam_name:S.fam.name||'',members:S.fam.members||'',prayer:S.fam.prayer||'',start:S.start||null,days:S.days});
+ saving=false;
+ setSync(error?'인터넷이 약해서 아직 하니에게 전달되지 않았어요. 다음에 체크할 때 다시 보내요.':'기록이 저장됐어요 ✓');
+ if(again){again=false;push()}
+}
+const save=()=>{try{localStorage.setItem(LK(),JSON.stringify(S))}catch(e){}clearTimeout(timer);setSync('저장하는 중…');timer=setTimeout(push,600)};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return key(d)};
+const md=k=>{const d=pd(k);return (d.getMonth()+1)+'월 '+d.getDate()+'일('+'일월화수목금토'[d.getDay()]+')'};
+const now=new Date(),TK=key(now);
+const END=()=>add(S.start,TOTAL-1);
+const DAYN=()=>Math.round((pd(TK)-pd(S.start))/864e5)+1;
+const inWin=k=>k>=S.start&&k<=END();
+const off=k=>!inWin(k)||k>TK;
+const dayOf=k=>S.days[k]||(S.days[k]={steps:[],names:[]});
+const isDone=k=>{const d=S.days[k];return !!(d&&(d.steps.length>0||d.manual))};
+const famName=()=>S.fam.name||'우리 집';
+const names=()=>{const m=S.fam.members.split(/[,，]/).map(x=>x.trim()).filter(Boolean);return m.length?m:[famName()]};
+const doneCnt=()=>Object.keys(S.days).filter(k=>inWin(k)&&isDone(k)).length;
+const MSGS=['오늘도 하나님이 우리 아기 이름을 부르셨어요','3분, 하나님 앞에 온전한 예배였어요','잘하지 않아도 괜찮아요. 오늘 드렸잖아요','아기는 엄마 아빠 품에서 먼저 배워요'];
+let vm,vd;
+function render(){
+ const has=!!S.start;
+ $('login').classList.toggle('hidden',!!USER);
+ $('setup').classList.toggle('hidden',!USER||has);$('app').classList.toggle('hidden',!USER||!has);
+ if(!USER)return;
+ if(!has){$('sd').value=TK;$('st-day').textContent='시작 전';$('cnt').textContent=0;$('arc').style.strokeDashoffset=314;return}
+ const n=DAYN(),d=dayOf(TK);
+ $('today-date').textContent=n<1?md(S.start)+' 시작 · D-'+(1-n)+' · 미리 읽어 보세요':n>TOTAL?'70일 챌린지를 마쳤어요. 함께해 주셔서 감사해요':md(TK)+' · 70일 중 '+n+'일째';
+ $('range').textContent=md(S.start)+'부터 '+md(END())+'까지 70일이에요. 집에서든, 어린이집 다녀와서든 편한 때 3분이면 충분해요. 하나만 해도 체크돼요.';
+ $('steps').innerHTML=STEPS.map(s=>{const on=d.steps.includes(s.id);
+  let h=`<button class="step${on?' on':''}" data-s="${s.id}" aria-pressed="${on}" ${off(TK)?'disabled':''}><span class="box">${on?'✓':''}</span><span><b>${s.t}</b><small>${s.s}</small></span></button>`;
+  if(s.id==='pray')h+=`<div class="names">${names().map(x=>`<button class="nm${d.names.includes(x)?' on':''}" data-n="${esc(x)}" ${off(TK)?'disabled':''}>${esc(x)}</button>`).join('')}</div>`;
+  return h}).join('');
+ const done=isDone(TK)&&!off(TK);
+ $('stamp').classList.toggle('on',done);
+ $('msg').textContent=done?MSGS[now.getDate()%MSGS.length]:'';
+ const c=doneCnt();
+ $('cnt').textContent=c;$('arc').style.strokeDashoffset=314-314*c/TOTAL;
+ $('st-day').textContent=n<1?'D-'+(1-n):n>TOTAL?'70일 완주':'70일 중 '+n+'일째';
+ $('st-fam').textContent=famName();
+ $('story').innerHTML=$('story2').innerHTML=storyHTML();
+ renderCal();renderFams();
+}
+function storyHTML(){
+ const n=DAYN(),d=S.days[TK],c=doneCnt(),dn=Math.min(TOTAL,Math.max(1,n)),x=DATA.D[dn-1];
+ const done=isDone(TK)&&!off(TK);
+ const chips=done?STEPS.filter(s=>d.steps.includes(s.id)).map(s=>`<span>✓ ${s.t.replace(/[“”]/g,'')}</span>`).join(''):'';
+ let dots='';for(let i=0;i<TOTAL;i++){const k=add(S.start,i);dots+=`<i class="${isDone(k)?'y':''}${k===TK?' t':''}"></i>`}
+ const big=n<1?`<em>D-${1-n}</em>`:n>TOTAL?`<em>70일</em> 완주`:`70일 중 <em>${n}일째</em>`;
+ const ok=n<1?'곧 시작해요. 같이 기도해 주세요':n>TOTAL?`70일 중 ${c}일 함께 예배드렸어요`:done?'오늘도 아기와 3분 예배드렸어요 🙏':'오늘도 하나님 앞에 나아가요';
+ return `<span class="tp">영아 가정 70일 축복 챌린지</span>
+ <p class="fn">${esc(famName())}</p><p class="big">${big}</p><p class="ok">${ok}</p>
+ ${chips?`<div class="chips">${chips}</div>`:''}
+ <div class="dots" aria-label="70일 중 ${c}일 함께함">${dots}</div>
+ <div class="sw"><small>오늘 아기에게 한마디 · ${x.ref}</small>“${esc(x.w)}”</div>
+ <p class="tag">함께한 날 ${c}일 · @haeny_1004</p>`;
+}
+function renderCal(){
+ const y=vm.getFullYear(),m=vm.getMonth();
+ $('cal-title').textContent=y+'년 '+(m+1)+'월';
+ const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+ let h='일월화수목금토'.split('').map(c=>`<span class="wd">${c}</span>`).join('');
+ for(let i=0;i<first;i++)h+='<span class="d blank"></span>';
+ for(let i=1;i<=n;i++){const k=y+'-'+pad(m+1)+'-'+pad(i),fut=off(k);
+  h+=`<button class="d${isDone(k)?' done':''}${k===TK?' today':''}${fut?' fut':''}" data-k="${k}" ${fut?'disabled':''} aria-label="${m+1}월 ${i}일${isDone(k)?' 예배드림':''}">${i}</button>`}
+ $('cal').innerHTML=h;
+ const s=pd(S.start),e=pd(END());
+ $('prev').disabled=y*12+m<=s.getFullYear()*12+s.getMonth();
+ $('next').disabled=y*12+m>=e.getFullYear()*12+e.getMonth();
+}
+function renderFams(){
+ const f=S.fam;
+ $('fams').innerHTML=`<div class="fam"><b>${esc(famName())}</b>${f.members?` · <span>${esc(f.members)}</span>`:''}<p>${f.prayer?esc(f.prayer):'기도제목을 적어 두세요'}</p></div>`;
+}
+function renderDay(){
+ const x=DATA.D[vd-1],t=DATA.T[x.th-1],n=DAYN(),dk=add(S.start,vd-1);
+ $('dc').style.setProperty('--tc',t.col);
+ $('dlab').textContent=vd+'일째 · '+md(dk).replace('월 ','/').replace('일(','(')+(vd===n?' 오늘':'');
+ $('dbody').innerHTML=`<span class="th" style="background:${t.col}">${t.t}</span>
+ <div class="vb"><small>${x.ref} · ${x.m}</small><p>${x.tx}</p></div>
+ <div class="pr kid"><small>아기에게 한마디</small><p>“${x.w}”</p></div>
+ <div class="pr"><small>몸짓 하나</small><p>${x.g}</p></div>
+ <div class="pr"><small>축복기도</small><p>${x.p}</p></div>
+ <details><summary>이번 열흘 엄마 마음 · 작은 실천</summary><p>${t.h}</p><p><b>작은 실천</b> ${t.s}</p></details>`;
+ $('dprev').disabled=vd<=1;$('dnext').disabled=vd>=TOTAL;
+}
+function boot(){
+ if(S.start){const s=pd(S.start),t=TK<S.start?s:TK>END()?pd(END()):now;vm=new Date(t.getFullYear(),t.getMonth(),1);vd=Math.min(TOTAL,Math.max(1,DAYN()));renderDay()}
+ render();
+}
+$('go').onclick=()=>{const v=$('sd').value;if(!v){$('sd').focus();return}S.start=v;if($('sn').value.trim())S.fam.name=$('sn').value.trim();save();boot();window.scrollTo(0,0)};
+$('steps').addEventListener('click',e=>{
+ if(off(TK))return;
+ const d=dayOf(TK),b=e.target.closest('[data-s]'),n=e.target.closest('[data-n]');
+ if(b){const id=b.dataset.s,i=d.steps.indexOf(id);i<0?d.steps.push(id):d.steps.splice(i,1)}
+ else if(n){const v=n.dataset.n,i=d.names.indexOf(v);i<0?d.names.push(v):d.names.splice(i,1);
+  if(d.names.length&&!d.steps.includes('pray'))d.steps.push('pray')}
+ else return;
+ save();render();
+});
+$('cal').addEventListener('click',e=>{
+ const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const k=b.dataset.k;
+ if(k===TK){const d=dayOf(TK);if(isDone(TK)){d.steps=[];d.names=[];d.manual=false}else d.steps=['pray'];}
+ else if(isDone(k))delete S.days[k];else S.days[k]={steps:[],names:[],manual:true};
+ save();render();
+});
+$('prev').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);renderCal()};
+$('next').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);renderCal()};
+$('dprev').onclick=()=>{if(vd>1){vd--;renderDay()}};
+$('dnext').onclick=()=>{if(vd<TOTAL){vd++;renderDay()}};
+$('big').onclick=()=>$('full').showModal();
+$('full').onclick=()=>$('full').close();
+$('copy').onclick=async()=>{
+ const n=DAYN(),d=dayOf(TK),done=STEPS.filter(s=>d.steps.includes(s.id)).map(s=>s.t.replace(/[“”]/g,''));
+ const t=`[${famName()}] 영아 가정 70일 축복 챌린지 `+(n>=1&&n<=TOTAL?`${n}일째`:'')+` 🙏`+(done.length?`\n${done.join(' · ')}`:'')+`\n함께한 날 ${doneCnt()}일 · 아멘!\n@haeny_1004`;
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='복사했어요. 스토리 글자 칸에 붙여 넣어 주세요!'}
+ catch(e){$('msg').textContent='복사가 안 됐어요. 이렇게 써 주세요: '+t.replace(/\n/g,' ')}
+};
+$('set-btn').onclick=()=>{$('fn').value=S.fam.name;$('fm').value=S.fam.members;$('fp').value=S.fam.prayer;$('fs').value=S.start;$('dlg').showModal()};
+$('cancel').onclick=()=>$('dlg').close();
+$('setform').addEventListener('submit',e=>{e.preventDefault();
+ S.fam={name:$('fn').value.trim(),members:$('fm').value.trim(),prayer:$('fp').value.trim()};
+ if($('fs').value)S.start=$('fs').value;
+ save();$('dlg').close();boot();
+});
+const DATA={"T": [{"t": "하나님이 지으신 귀한 아기", "k": "존재만으로 사랑받는 아기", "h": "아기는 아직 말을 몰라도 엄마 아빠의 목소리, 품, 눈빛으로 사랑을 배워요. 이 열흘은 무언가를 가르치기보다 \"너는 하나님이 지으신 귀한 아이야\"를 반복해서 들려주는 시간이에요.", "s": "기저귀 갈 때나 목욕할 때 아기 이름을 부르며 \"하나님이 ○○를 만드셨어\" 말해 주기", "col": "#F7C9C0"}, {"t": "두려워하지 마, 함께 계셔", "k": "낯가림·분리불안·처음 가 보는 곳", "h": "낯가림, 엄마와 떨어질 때의 울음, 처음 가 보는 곳과 낯선 얼굴(어린이집에 다닌다면 첫 등원도)은 아기에게 큰 일이에요. 우는 건 잘못된 게 아니라 엄마를 사랑한다는 신호일 수 있어요. 엄마의 마음도 함께 맡겨 드리는 열흘이에요.", "s": "헤어질 때 짧고 밝게 인사하고 \"하나님이 같이 계셔. 엄마 꼭 올게\" 같은 말을 매번 똑같이 해 주기", "col": "#BFD8EE"}, {"t": "자라는 마음, 지혜", "k": "말 배우고 세상을 배우는 아기", "h": "이 시기 아기는 날마다 새로운 걸 배워요. 옹알이, 첫 단어, 첫걸음 모두 큰 기적이에요. 빨리 해내는 것보다 즐겁게 자라기를, 그리고 말씀을 듣는 귀가 열리기를 기도해요.", "s": "그림책 한 권을 읽어 주고 마지막에 \"하나님 감사합니다\" 함께 말하기", "col": "#F6E1A6"}, {"t": "같이 놀아요, 사랑해요", "k": "나누기·차례·친구를 처음 배우는 아기", "h": "이 시기 아기에게 \"내 거야!\"는 자연스러운 말이에요. 나누기는 아직 어려운 게 당연해요. 억지로 빼앗아 나눠 주게 하기보다, 엄마 아빠가 먼저 나누는 모습을 보여 주는 열흘이에요.", "s": "간식을 먹을 때 \"엄마 하나, ○○ 하나\" 나누는 놀이하기", "col": "#CDE7C8"}, {"t": "예쁜 말, 따뜻한 말", "k": "아기는 엄마 아빠의 말을 먹고 자라요", "h": "아기는 아직 말을 다 알아듣지 못해도 말투와 표정을 고스란히 느껴요. 지치면 목소리가 커지는 게 당연해요. 그런 날 \"엄마가 미안해\" 한마디가 아기에게 가장 좋은 말 공부가 될 수 있어요.", "s": "하루에 한 번 아기 눈을 보며 \"사랑해, 고마워, 축복해\" 세 마디 말해 주기", "col": "#E3D3F0"}, {"t": "먹고 자고, 지키시는 하나님", "k": "건강·잠·안전을 맡겨요", "h": "잘 먹고 잘 자는 것만으로도 이 시기 아기에게는 큰 일이에요. 밤잠, 이유식, 감기… 엄마 아빠의 체력도 함께 바닥나기 쉬워요. 아기의 몸과 엄마 아빠의 쉼을 함께 맡기는 열흘이에요.", "s": "밥 먹기 전 아기 손을 모아 주며 \"하나님, 감사합니다\" 함께 말하기", "col": "#F9D2A6"}, {"t": "하나님께 맡겨요", "k": "자라는 아기를 축복하며", "h": "아기는 하루가 다르게 자라고, 엄마 아빠 품을 조금씩 떠나요. 마지막 열흘은 아기를 주님께 맡겨 드리는 연습이에요. 다 해 주지 못해도 괜찮아요. 아기 안에 생명을 시작하신 하나님이 끝까지 이끄세요.", "s": "잠들기 전 아기 머리에 손을 얹고 민수기 6장 축복기도를 이름을 넣어 해 주기", "col": "#C9E4E7"}], "D": [{"d": 1, "th": 1, "ref": "창세기 1:27", "tx": "하나님이 자기 형상 곧 하나님의 형상대로 사람을 창조하시되 남자와 여자를 창조하시고", "m": "말씀 읽어 주기", "w": "하나님이 ○○를 만드셨어.", "g": "아기 손바닥을 펴서 하나씩 만지며 \"손!\"", "p": "하나님, 이 귀한 아기를 우리 가정에 보내 주셔서 감사해요. 아기가 하나님의 사랑 안에서 자라게 해 주세요."}, {"d": 2, "th": 1, "ref": "창세기 1:27", "tx": "하나님이 자기 형상 곧 하나님의 형상대로 사람을 창조하시되 남자와 여자를 창조하시고", "m": "한 번 더 들려주기", "w": "하나님이 ○○를 만드셨어.", "g": "아기 손바닥을 펴서 하나씩 만지며 \"손!\"", "p": "아기의 작은 손과 발, 숨소리 하나까지 주님이 지으셨음을 감사해요."}, {"d": 3, "th": 1, "ref": "시편 139:14 (상)", "tx": "내가 주께 감사하옴은 나를 지으심이 심히 기묘하심이라", "m": "말씀 읽어 주기", "w": "○○의 손, 발, 눈, 코… 다 하나님이 만드셨어.", "g": "손가락 발가락을 세며 \"감사합니다\"", "p": "주님, 아기의 몸과 마음이 건강하게 자라게 해 주세요. 하나님이 지으신 모습 그대로 사랑받게 해 주세요."}, {"d": 4, "th": 1, "ref": "시편 139:14 (상)", "tx": "내가 주께 감사하옴은 나를 지으심이 심히 기묘하심이라", "m": "한 번 더 들려주기", "w": "○○의 손, 발, 눈, 코… 다 하나님이 만드셨어.", "g": "손가락 발가락을 세며 \"감사합니다\"", "p": "다른 아기와 비교하는 마음을 내려놓아요. 이 아이만의 속도로 자라게 해 주세요."}, {"d": 5, "th": 1, "ref": "이사야 43:4 (상)", "tx": "네가 내 눈에 보배롭고 존귀하며 내가 너를 사랑하였은즉", "m": "말씀 읽어 주기", "w": "○○는 하나님의 보물이야.", "g": "꼭 안고 \"보물!\" 하며 살짝 흔들기", "p": "하나님 눈에 우리 아기가 보배라 하셨어요. 엄마 아빠도 그 눈으로 아기를 바라보게 해 주세요."}, {"d": 6, "th": 1, "ref": "이사야 43:4 (상)", "tx": "네가 내 눈에 보배롭고 존귀하며 내가 너를 사랑하였은즉", "m": "한 번 더 들려주기", "w": "○○는 하나님의 보물이야.", "g": "꼭 안고 \"보물!\" 하며 살짝 흔들기", "p": "잘 먹고 잘 자지 않는 날에도 아기가 사랑받는다는 걸 느끼게 해 주세요."}, {"d": 7, "th": 1, "ref": "에베소서 2:10 (상)", "tx": "우리는 그가 만드신 바라 그리스도 예수 안에서 선한 일을 위하여 지으심을 받은 자니", "m": "말씀 읽어 주기", "w": "하나님이 ○○를 좋게 만드셨어.", "g": "두 팔 벌려 \"이만큼 좋아\"", "p": "하나님이 이 아이 안에 심어 두신 선한 것들이 하나씩 자라나게 해 주세요."}, {"d": 8, "th": 1, "ref": "에베소서 2:10 (상)", "tx": "우리는 그가 만드신 바라 그리스도 예수 안에서 선한 일을 위하여 지으심을 받은 자니", "m": "한 번 더 들려주기", "w": "하나님이 ○○를 좋게 만드셨어.", "g": "두 팔 벌려 \"이만큼 좋아\"", "p": "느리게 걷고 늦게 말해도 조급해하지 않게, 엄마 아빠의 마음을 지켜 주세요."}, {"d": 9, "th": 1, "ref": "요한일서 4:19", "tx": "우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라", "m": "말씀 읽어 주기", "w": "하나님이 ○○를 먼저 사랑하셔.", "g": "가슴에 손 얹고 \"사랑해\"", "p": "주님이 먼저 사랑해 주셨듯 우리 아기도 사랑을 주고받는 아이로 자라게 해 주세요."}, {"d": 10, "th": 1, "ref": "요한일서 4:19", "tx": "우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라", "m": "한 번 더 들려주기", "w": "하나님이 ○○를 먼저 사랑하셔.", "g": "가슴에 손 얹고 \"사랑해\"", "p": "열흘 동안 아기를 축복했어요. 이 사랑의 말이 아기 마음 깊이 쌓이게 해 주세요."}, {"d": 11, "th": 2, "ref": "여호수아 1:9 (일부)", "tx": "강하고 담대하라 두려워하지 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라", "m": "말씀 읽어 주기", "w": "하나님이 ○○랑 같이 계셔.", "g": "아기 손을 꼭 잡고 \"같이!\"", "p": "하나님, 우리 아기가 어디에 있든 함께해 주세요. 엄마 품을 떠나는 시간에도 주님이 안아 주세요."}, {"d": 12, "th": 2, "ref": "여호수아 1:9 (일부)", "tx": "강하고 담대하라 두려워하지 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라", "m": "한 번 더 들려주기", "w": "하나님이 ○○랑 같이 계셔.", "g": "아기 손을 꼭 잡고 \"같이!\"", "p": "낯선 사람과 낯선 곳을 무서워하는 아기의 마음을 꾸짖지 않고 안아 주는 엄마 아빠 되게 해 주세요."}, {"d": 13, "th": 2, "ref": "이사야 41:10 (상)", "tx": "두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라", "m": "말씀 읽어 주기", "w": "무서워도 괜찮아. 하나님이 꼭 잡아 주셔.", "g": "아기 손을 감싸 쥐며 \"꼭!\"", "p": "엄마가 잠깐 안 보이거나 어린이집 문 앞에서 우는 아기를 주님께 맡겨요. 엄마 품 밖에서도 주님이 아기를 위로해 주세요."}, {"d": 14, "th": 2, "ref": "이사야 41:10 (상)", "tx": "두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라", "m": "한 번 더 들려주기", "w": "무서워도 괜찮아. 하나님이 꼭 잡아 주셔.", "g": "아기 손을 감싸 쥐며 \"꼭!\"", "p": "아기를 맡기고 돌아서는 엄마의 마음도 붙들어 주세요. 죄책감 대신 평안을 주세요."}, {"d": 15, "th": 2, "ref": "시편 56:3", "tx": "내가 두려워하는 날에는 내가 주를 의지하리이다", "m": "말씀 읽어 주기", "w": "무서울 땐 \"하나님!\" 불러.", "g": "두 손 모으고 \"하나님!\"", "p": "아기가 놀라고 무서울 때 엄마 아빠의 목소리가 안심이 되게 해 주세요."}, {"d": 16, "th": 2, "ref": "시편 56:3", "tx": "내가 두려워하는 날에는 내가 주를 의지하리이다", "m": "한 번 더 들려주기", "w": "무서울 땐 \"하나님!\" 불러.", "g": "두 손 모으고 \"하나님!\"", "p": "밤에 깨서 우는 아기에게 주님의 평안을 주세요. 지친 엄마 아빠에게도 힘을 주세요."}, {"d": 17, "th": 2, "ref": "시편 23:1", "tx": "여호와는 나의 목자시니 내게 부족함이 없으리로다", "m": "말씀 읽어 주기", "w": "하나님이 ○○를 돌봐 주셔.", "g": "양 품에 안듯 포근히 안아 주기", "p": "목자 되신 주님이 우리 아기에게 필요한 것을 아시니 감사해요."}, {"d": 18, "th": 2, "ref": "시편 23:1", "tx": "여호와는 나의 목자시니 내게 부족함이 없으리로다", "m": "한 번 더 들려주기", "w": "하나님이 ○○를 돌봐 주셔.", "g": "양 품에 안듯 포근히 안아 주기", "p": "할머니 할아버지, 가족, 선생님까지 아기를 돌봐 주시는 모든 손길을 축복해요."}, {"d": 19, "th": 2, "ref": "빌립보서 4:6", "tx": "아무 것도 염려하지 말고 다만 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라", "m": "말씀 읽어 주기", "w": "엄마는 꼭 다시 와.", "g": "손 흔들고 다시 안아 주며 \"짠, 엄마 왔다!\"", "p": "걱정을 쌓아 두지 않고 기도로 주님께 아뢰는 엄마 아빠 되게 해 주세요."}, {"d": 20, "th": 2, "ref": "빌립보서 4:6", "tx": "아무 것도 염려하지 말고 다만 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라", "m": "한 번 더 들려주기", "w": "엄마는 꼭 다시 와.", "g": "손 흔들고 다시 안아 주며 \"짠, 엄마 왔다!\"", "p": "열흘 동안 아기의 두려움을 위해 기도했어요. 아기 마음에 안정감을 채워 주세요."}, {"d": 21, "th": 3, "ref": "누가복음 2:52", "tx": "예수는 지혜와 키가 자라가며 하나님과 사람에게 더욱 사랑스러워 가시더라", "m": "말씀 읽어 주기", "w": "예수님처럼 쑥쑥 자라자.", "g": "팔을 쭉 뻗어 \"쑥쑥!\" 키 재기", "p": "예수님처럼 우리 아기가 지혜와 키가 함께 자라고, 하나님과 사람에게 사랑받게 해 주세요."}, {"d": 22, "th": 3, "ref": "누가복음 2:52", "tx": "예수는 지혜와 키가 자라가며 하나님과 사람에게 더욱 사랑스러워 가시더라", "m": "한 번 더 들려주기", "w": "예수님처럼 쑥쑥 자라자.", "g": "팔을 쭉 뻗어 \"쑥쑥!\" 키 재기", "p": "옹알이 하나, 첫 단어 하나에도 감사하는 엄마 아빠 되게 해 주세요."}, {"d": 23, "th": 3, "ref": "잠언 1:7", "tx": "여호와를 경외하는 것이 지식의 근본이거늘 미련한 자는 지혜와 훈계를 멸시하느니라", "m": "말씀 읽어 주기", "w": "하나님이 제일 좋아.", "g": "엄지 척 하며 \"하나님 최고!\"", "p": "아기가 처음 배우는 말들 사이에 '하나님', '감사해요', '사랑해'가 있게 해 주세요."}, {"d": 24, "th": 3, "ref": "잠언 1:7", "tx": "여호와를 경외하는 것이 지식의 근본이거늘 미련한 자는 지혜와 훈계를 멸시하느니라", "m": "한 번 더 들려주기", "w": "하나님이 제일 좋아.", "g": "엄지 척 하며 \"하나님 최고!\"", "p": "아기를 가르치는 엄마 아빠에게 먼저 지혜를 주세요."}, {"d": 25, "th": 3, "ref": "야고보서 1:5", "tx": "너희 중에 누구든지 지혜가 부족하거든 모든 사람에게 후히 주시고 꾸짖지 아니하시는 하나님께 구하라 그리하면 주시리라", "m": "말씀 읽어 주기", "w": "하나님, 알려 주세요.", "g": "귀에 손 대고 \"잘 들어요\"", "p": "모르고 서툰 아기를 꾸짖지 않고 기다려 주는 넉넉한 마음을 주세요."}, {"d": 26, "th": 3, "ref": "야고보서 1:5", "tx": "너희 중에 누구든지 지혜가 부족하거든 모든 사람에게 후히 주시고 꾸짖지 아니하시는 하나님께 구하라 그리하면 주시리라", "m": "한 번 더 들려주기", "w": "하나님, 알려 주세요.", "g": "귀에 손 대고 \"잘 들어요\"", "p": "아기의 발달을 다른 아이와 견주며 조급해하지 않게 해 주세요."}, {"d": 27, "th": 3, "ref": "잠언 19:20", "tx": "너는 권고를 들으며 훈계를 받으라 그리하면 네가 필경은 지혜롭게 되리라", "m": "말씀 읽어 주기", "w": "엄마 아빠 말 잘 들어 볼까?", "g": "손가락 입에 대고 \"쉿, 들어 봐\"", "p": "아기가 엄마 아빠 목소리에 귀 기울이듯 하나님 말씀에도 귀 기울이는 아이로 자라게 해 주세요."}, {"d": 28, "th": 3, "ref": "잠언 19:20", "tx": "너는 권고를 들으며 훈계를 받으라 그리하면 네가 필경은 지혜롭게 되리라", "m": "한 번 더 들려주기", "w": "엄마 아빠 말 잘 들어 볼까?", "g": "손가락 입에 대고 \"쉿, 들어 봐\"", "p": "아기를 돌보는 엄마 아빠와 돌봐 주시는 분들에게 지혜와 건강을 주세요."}, {"d": 29, "th": 3, "ref": "시편 119:105", "tx": "주의 말씀은 내 발에 등이요 내 길에 빛이니이다", "m": "말씀 읽어 주기", "w": "하나님 말씀은 반짝반짝 빛이야.", "g": "손가락 반짝반짝 별 만들기", "p": "주님의 말씀이 우리 집을 밝히는 등불이 되게 해 주세요."}, {"d": 30, "th": 3, "ref": "시편 119:105", "tx": "주의 말씀은 내 발에 등이요 내 길에 빛이니이다", "m": "한 번 더 들려주기", "w": "하나님 말씀은 반짝반짝 빛이야.", "g": "손가락 반짝반짝 별 만들기", "p": "열흘 동안 아기의 자람을 위해 기도했어요. 몸도 마음도 믿음도 함께 자라게 해 주세요."}, {"d": 31, "th": 4, "ref": "요한복음 13:34", "tx": "새 계명을 너희에게 주노니 서로 사랑하라 내가 너희를 사랑한 것 같이 너희도 서로 사랑하라", "m": "말씀 읽어 주기", "w": "서로 사랑해요.", "g": "두 팔로 하트 만들기", "p": "하나님, 예수님의 사랑으로 우리 아기가 다른 사람을 사랑하는 아이로 자라게 해 주세요."}, {"d": 32, "th": 4, "ref": "요한복음 13:34", "tx": "새 계명을 너희에게 주노니 서로 사랑하라 내가 너희를 사랑한 것 같이 너희도 서로 사랑하라", "m": "한 번 더 들려주기", "w": "서로 사랑해요.", "g": "두 팔로 하트 만들기", "p": "엄마 아빠가 먼저 서로 다정하게 대하는 모습을 아기에게 보여 주게 해 주세요."}, {"d": 33, "th": 4, "ref": "마태복음 7:12 (상)", "tx": "그러므로 무엇이든지 남에게 대접을 받고자 하는 대로 너희도 남을 대접하라", "m": "말씀 읽어 주기", "w": "친구한테 \"같이 놀자\" 해 볼까?", "g": "손 내밀어 악수하기", "p": "교회, 놀이터, 어린이집에서 만나는 친구들과 즐겁게 어울리게 해 주세요."}, {"d": 34, "th": 4, "ref": "마태복음 7:12 (상)", "tx": "그러므로 무엇이든지 남에게 대접을 받고자 하는 대로 너희도 남을 대접하라", "m": "한 번 더 들려주기", "w": "친구한테 \"같이 놀자\" 해 볼까?", "g": "손 내밀어 악수하기", "p": "\"내 거야\" 하는 아기를 혼내기보다 천천히 나누는 법을 알려 주는 여유를 주세요."}, {"d": 35, "th": 4, "ref": "에베소서 4:32", "tx": "서로 친절하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라", "m": "말씀 읽어 주기", "w": "\"미안해\", \"괜찮아\"", "g": "서로 꼭 안아 주기", "p": "장난감을 두고 다투는 날, 아기가 '미안해'와 '괜찮아'를 배우게 해 주세요."}, {"d": 36, "th": 4, "ref": "에베소서 4:32", "tx": "서로 친절하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라", "m": "한 번 더 들려주기", "w": "\"미안해\", \"괜찮아\"", "g": "서로 꼭 안아 주기", "p": "다른 아기에게 물리거나 밀려도 우리 아기의 마음이 크게 다치지 않게 지켜 주세요."}, {"d": 37, "th": 4, "ref": "로마서 12:15", "tx": "즐거워하는 자들과 함께 즐거워하고 우는 자들과 함께 울라", "m": "말씀 읽어 주기", "w": "친구가 울면 토닥토닥.", "g": "아기 등을 토닥토닥", "p": "친구가 웃을 때 같이 웃는 밝은 아이로 자라게 해 주세요."}, {"d": 38, "th": 4, "ref": "로마서 12:15", "tx": "즐거워하는 자들과 함께 즐거워하고 우는 자들과 함께 울라", "m": "한 번 더 들려주기", "w": "친구가 울면 토닥토닥.", "g": "아기 등을 토닥토닥", "p": "우는 친구 곁에 있어 주는 따뜻한 마음을 아기 안에 심어 주세요."}, {"d": 39, "th": 4, "ref": "고린도전서 13:4 (상)", "tx": "사랑은 오래 참고 사랑은 온유하며", "m": "말씀 읽어 주기", "w": "기다려 볼까? 하나, 둘, 셋.", "g": "손가락으로 하나 둘 셋 세기", "p": "오래 참는 사랑을 엄마 아빠가 먼저 보여 주게 해 주세요. 지친 날에도요."}, {"d": 40, "th": 4, "ref": "고린도전서 13:4 (상)", "tx": "사랑은 오래 참고 사랑은 온유하며", "m": "한 번 더 들려주기", "w": "기다려 볼까? 하나, 둘, 셋.", "g": "손가락으로 하나 둘 셋 세기", "p": "열흘 동안 친구와 이웃을 위해 기도했어요. 우리 아기 주변의 모든 가정을 축복해 주세요."}, {"d": 41, "th": 5, "ref": "에베소서 4:29", "tx": "무릇 더러운 말은 너희 입 밖에도 내지 말고 오직 덕을 세우는 데 소용되는 대로 선한 말을 하여 듣는 자들에게 은혜를 끼치게 하라", "m": "말씀 읽어 주기", "w": "예쁜 말 해 볼까? \"사랑해!\"", "g": "볼에 뽀뽀하며 \"사랑해\"", "p": "하나님, 우리 집에서 오가는 말이 아기를 살리고 축복하는 말이 되게 해 주세요."}, {"d": 42, "th": 5, "ref": "에베소서 4:29", "tx": "무릇 더러운 말은 너희 입 밖에도 내지 말고 오직 덕을 세우는 데 소용되는 대로 선한 말을 하여 듣는 자들에게 은혜를 끼치게 하라", "m": "한 번 더 들려주기", "w": "예쁜 말 해 볼까? \"사랑해!\"", "g": "볼에 뽀뽀하며 \"사랑해\"", "p": "피곤한 날에도 아기에게 다정한 목소리를 낼 힘을 주세요."}, {"d": 43, "th": 5, "ref": "잠언 15:1", "tx": "유순한 대답은 분노를 쉬게 하여도 과격한 말은 노를 격동하느니라", "m": "말씀 읽어 주기", "w": "부드럽게 말해요.", "g": "속삭이듯 작게 말하기 놀이", "p": "화가 나는 순간 부드럽게 대답하는 엄마 아빠 되게 해 주세요."}, {"d": 44, "th": 5, "ref": "잠언 15:1", "tx": "유순한 대답은 분노를 쉬게 하여도 과격한 말은 노를 격동하느니라", "m": "한 번 더 들려주기", "w": "부드럽게 말해요.", "g": "속삭이듯 작게 말하기 놀이", "p": "아기 앞에서 큰 소리 낸 날, 먼저 \"미안해\"라고 말할 수 있게 해 주세요."}, {"d": 45, "th": 5, "ref": "야고보서 1:19 (하)", "tx": "사람마다 듣기는 속히 하고 말하기는 더디 하며 성내기도 더디 하라", "m": "말씀 읽어 주기", "w": "잘 들어 볼까?", "g": "두 귀에 손을 대고 \"들어요\"", "p": "아기의 울음과 옹알이 속 마음을 잘 들어 주는 귀를 주세요."}, {"d": 46, "th": 5, "ref": "야고보서 1:19 (하)", "tx": "사람마다 듣기는 속히 하고 말하기는 더디 하며 성내기도 더디 하라", "m": "한 번 더 들려주기", "w": "잘 들어 볼까?", "g": "두 귀에 손을 대고 \"들어요\"", "p": "성내기를 천천히 하도록 엄마 아빠의 마음을 지켜 주세요."}, {"d": 47, "th": 5, "ref": "잠언 12:22", "tx": "거짓 입술은 여호와께 미움을 받아도 진실하게 행하는 자는 그의 기뻐하심을 받느니라", "m": "말씀 읽어 주기", "w": "거짓말 안 해요. 참말 해요.", "g": "고개 끄덕끄덕 \"응, 맞아\"", "p": "작은 일에도 정직한 부모가 되어 아기가 그 모습을 보고 자라게 해 주세요."}, {"d": 48, "th": 5, "ref": "잠언 12:22", "tx": "거짓 입술은 여호와께 미움을 받아도 진실하게 행하는 자는 그의 기뻐하심을 받느니라", "m": "한 번 더 들려주기", "w": "거짓말 안 해요. 참말 해요.", "g": "고개 끄덕끄덕 \"응, 맞아\"", "p": "실수해도 다시 안아 주는 집, 안전한 집이 되게 해 주세요."}, {"d": 49, "th": 5, "ref": "시편 19:14", "tx": "나의 반석이시요 나의 구속자이신 여호와여 내 입의 말과 마음의 묵상이 주님 앞에 열납되기를 원하나이다", "m": "말씀 읽어 주기", "w": "하나님, 제 말 들어 주세요.", "g": "두 손 모으고 눈 감기", "p": "엄마 아빠의 말과 마음속 생각까지 주님 앞에 기쁨이 되게 해 주세요."}, {"d": 50, "th": 5, "ref": "시편 19:14", "tx": "나의 반석이시요 나의 구속자이신 여호와여 내 입의 말과 마음의 묵상이 주님 앞에 열납되기를 원하나이다", "m": "한 번 더 들려주기", "w": "하나님, 제 말 들어 주세요.", "g": "두 손 모으고 눈 감기", "p": "열흘 동안 말을 위해 기도했어요. 아기가 따뜻한 말 속에서 자라게 해 주세요."}, {"d": 51, "th": 6, "ref": "시편 121:8", "tx": "여호와께서 너의 출입을 지금부터 영원까지 지키시리로다", "m": "말씀 읽어 주기", "w": "하나님이 ○○를 지켜 주셔.", "g": "두 팔로 아기를 감싸 \"지켜 줘\"", "p": "하나님, 우리 아기가 집에 있을 때나 밖에 있을 때나 지켜 주세요."}, {"d": 52, "th": 6, "ref": "시편 121:8", "tx": "여호와께서 너의 출입을 지금부터 영원까지 지키시리로다", "m": "한 번 더 들려주기", "w": "하나님이 ○○를 지켜 주셔.", "g": "두 팔로 아기를 감싸 \"지켜 줘\"", "p": "차 안에서, 길 위에서, 놀이터에서 아기를 안전하게 지켜 주세요."}, {"d": 53, "th": 6, "ref": "시편 91:11", "tx": "그가 너를 위하여 그의 천사들을 명령하사 네 모든 길에서 너를 지키게 하심이라", "m": "말씀 읽어 주기", "w": "천사가 ○○를 지켜 줘.", "g": "손을 날개처럼 펄럭펄럭", "p": "주님의 보호하심이 아기가 가는 모든 곳에 함께하게 해 주세요."}, {"d": 54, "th": 6, "ref": "시편 91:11", "tx": "그가 너를 위하여 그의 천사들을 명령하사 네 모든 길에서 너를 지키게 하심이라", "m": "한 번 더 들려주기", "w": "천사가 ○○를 지켜 줘.", "g": "손을 날개처럼 펄럭펄럭", "p": "아기가 아플 때 빨리 낫게 하시고, 돌보는 엄마 아빠에게 지혜를 주세요."}, {"d": 55, "th": 6, "ref": "고린도전서 10:31", "tx": "그런즉 너희가 먹든지 마시든지 무엇을 하든지 다 하나님의 영광을 위하여 하라", "m": "말씀 읽어 주기", "w": "잘 먹겠습니다! 감사합니다!", "g": "손 모으고 \"감사합니다\"", "p": "골고루 잘 먹고 튼튼하게 자라게 해 주세요. 식탁마다 감사가 있게 해 주세요."}, {"d": 56, "th": 6, "ref": "고린도전서 10:31", "tx": "그런즉 너희가 먹든지 마시든지 무엇을 하든지 다 하나님의 영광을 위하여 하라", "m": "한 번 더 들려주기", "w": "잘 먹겠습니다! 감사합니다!", "g": "손 모으고 \"감사합니다\"", "p": "먹이고 씻기고 재우는 평범한 하루가 주님께 드리는 예배가 되게 해 주세요."}, {"d": 57, "th": 6, "ref": "이사야 40:31 (상)", "tx": "오직 여호와를 앙망하는 자는 새 힘을 얻으리니", "m": "말씀 읽어 주기", "w": "하나님이 힘을 주셔.", "g": "팔 힘자랑 \"으쌰!\"", "p": "지친 엄마 아빠에게 새 힘을 주세요. 도움을 청할 용기도 주세요."}, {"d": 58, "th": 6, "ref": "이사야 40:31 (상)", "tx": "오직 여호와를 앙망하는 자는 새 힘을 얻으리니", "m": "한 번 더 들려주기", "w": "하나님이 힘을 주셔.", "g": "팔 힘자랑 \"으쌰!\"", "p": "아기를 돌봐 주시는 가족과 선생님들의 건강도 지켜 주세요."}, {"d": 59, "th": 6, "ref": "시편 4:8", "tx": "내가 평안히 눕고 자기도 하리니 나를 안전히 살게 하시는 이는 오직 여호와이시니이다", "m": "말씀 읽어 주기", "w": "잘 자, 하나님이 지켜 주셔.", "g": "볼 쓰다듬으며 자장자장", "p": "오늘 밤 아기가 평안히 잠들고, 엄마 아빠도 깊이 쉬게 해 주세요."}, {"d": 60, "th": 6, "ref": "시편 4:8", "tx": "내가 평안히 눕고 자기도 하리니 나를 안전히 살게 하시는 이는 오직 여호와이시니이다", "m": "한 번 더 들려주기", "w": "잘 자, 하나님이 지켜 주셔.", "g": "볼 쓰다듬으며 자장자장", "p": "열흘 동안 아기의 몸을 위해 기도했어요. 키도 믿음도 함께 자라게 해 주세요."}, {"d": 61, "th": 7, "ref": "마태복음 5:16", "tx": "이같이 너희 빛이 사람 앞에 비치게 하여 그들로 너희 착한 행실을 보고 하늘에 계신 너희 아버지께 영광을 돌리게 하라", "m": "말씀 읽어 주기", "w": "○○는 반짝반짝 빛이야.", "g": "손가락 반짝반짝", "p": "하나님, 우리 아기가 자라서 세상 속에서 작은 빛이 되게 해 주세요."}, {"d": 62, "th": 7, "ref": "마태복음 5:16", "tx": "이같이 너희 빛이 사람 앞에 비치게 하여 그들로 너희 착한 행실을 보고 하늘에 계신 너희 아버지께 영광을 돌리게 하라", "m": "한 번 더 들려주기", "w": "○○는 반짝반짝 빛이야.", "g": "손가락 반짝반짝", "p": "아기의 착한 마음이 주변 사람들에게 하나님을 보여 주게 해 주세요."}, {"d": 63, "th": 7, "ref": "잠언 3:5-6", "tx": "너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라 너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라", "m": "말씀 읽어 주기", "w": "하나님을 믿어요.", "g": "두 손 모으기", "p": "엄마 아빠의 계획과 걱정보다 하나님을 더 신뢰하게 해 주세요."}, {"d": 64, "th": 7, "ref": "잠언 3:5-6", "tx": "너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라 너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라", "m": "한 번 더 들려주기", "w": "하나님을 믿어요.", "g": "두 손 모으기", "p": "아기가 걸어갈 모든 길을 주님이 이끌어 주세요."}, {"d": 65, "th": 7, "ref": "시편 37:5", "tx": "네 길을 여호와께 맡기라 그를 의지하면 그가 이루시고", "m": "말씀 읽어 주기", "w": "하나님께 맡겨요.", "g": "두 팔 위로 올려 \"맡겨요\"", "p": "이제 우리 아기를 주님께 맡겨 드려요. 제가 볼 수 없는 순간에도 지켜 주세요."}, {"d": 66, "th": 7, "ref": "시편 37:5", "tx": "네 길을 여호와께 맡기라 그를 의지하면 그가 이루시고", "m": "한 번 더 들려주기", "w": "하나님께 맡겨요.", "g": "두 팔 위로 올려 \"맡겨요\"", "p": "다 해 주지 못한 것, 부족했던 것도 자책 대신 주님께 맡겨요."}, {"d": 67, "th": 7, "ref": "빌립보서 1:6", "tx": "너희 안에서 착한 일을 시작하신 이가 그리스도 예수의 날까지 이루실 줄을 우리는 확신하노라", "m": "말씀 읽어 주기", "w": "하나님이 끝까지 함께하셔.", "g": "새끼손가락 걸고 \"약속!\"", "p": "아기 안에 생명을 시작하신 주님이 끝까지 이루실 줄 믿어요."}, {"d": 68, "th": 7, "ref": "빌립보서 1:6", "tx": "너희 안에서 착한 일을 시작하신 이가 그리스도 예수의 날까지 이루실 줄을 우리는 확신하노라", "m": "한 번 더 들려주기", "w": "하나님이 끝까지 함께하셔.", "g": "새끼손가락 걸고 \"약속!\"", "p": "70일 동안 아기를 축복하게 하신 것 감사해요. 이 시간이 우리 가정의 믿음의 유산이 되게 해 주세요."}, {"d": 69, "th": 7, "ref": "민수기 6:24-26 (26절 일부)", "tx": "여호와는 네게 복을 주시고 너를 지키시기를 원하며 여호와는 그의 얼굴을 네게 비추사 은혜 베푸시기를 원하며 여호와는 그 얼굴을 네게로 향하여 드사 평강 주시기를 원하노라", "m": "말씀 읽어 주기", "w": "하나님이 ○○에게 복 주셔.", "g": "머리에 손 얹고 축복하기", "p": "주님, 우리 아기에게 복 주시고 지켜 주세요. 주님의 얼굴빛을 비춰 주세요."}, {"d": 70, "th": 7, "ref": "민수기 6:24-26 (26절 일부)", "tx": "여호와는 네게 복을 주시고 너를 지키시기를 원하며 여호와는 그의 얼굴을 네게 비추사 은혜 베푸시기를 원하며 여호와는 그 얼굴을 네게로 향하여 드사 평강 주시기를 원하노라", "m": "한 번 더 들려주기", "w": "하나님이 ○○에게 복 주셔.", "g": "머리에 손 얹고 축복하기", "p": "우리 아기에게 평강을 주세요. 우리가 지어져 가는 하나님 나라 안에서 함께 자라게 해 주세요."}]};
+let mode='new';
+function setMode(m){mode=m;$('tab-new').classList.toggle('on',m==='new');$('tab-old').classList.toggle('on',m==='old');
+ $('lg-title').textContent=m==='new'?'처음이세요? 아이디로 시작해요':'다시 오셨네요, 반가워요';
+ $('lg-sub').textContent=m==='new'?'인스타 아이디와 숫자 4자리만 정하면 돼요. 폰을 바꿔도 같은 아이디로 들어오면 기록이 그대로 이어져요.':'처음 정한 인스타 아이디와 숫자 4자리를 넣어 주세요. 잊으셨으면 @haeny_1004 로 DM 주세요.';
+ $('lg-go').textContent=m==='new'?'시작하기':'들어가기';$('lg-err').textContent=''}
+$('tab-new').onclick=()=>setMode('new');$('tab-old').onclick=()=>setMode('old');
+async function afterLogin(user){
+ USER=user;IG=(user.user_metadata&&user.user_metadata.ig)||String(user.email||'').split('@')[0];
+ $('who').textContent='@'+IG+' 로 들어와 있어요';
+ const local=loadLocal();
+ let row=null;
+ try{const {data}=await SB.from('families').select('*').eq('user_id',user.id).maybeSingle();row=data}catch(e){}
+ if(row){S={start:row.start||'',days:row.days||{},fam:{name:row.fam_name||'',members:row.members||'',prayer:row.prayer||''}};
+  if(local&&local.start===S.start){for(const k in local.days)if(!S.days[k])S.days[k]=local.days[k]}
+  try{localStorage.setItem(LK(),JSON.stringify(S))}catch(e){}
+  setSync('기록을 불러왔어요 ✓')}
+ else if(local){S=Object.assign({start:'',days:{},fam:{name:'',members:'',prayer:''}},local);push()}
+ else S={start:'',days:{},fam:{name:'',members:'',prayer:''}};
+ boot();
+}
+$('lgform').addEventListener('submit',async e=>{e.preventDefault();
+ const ig=$('lg-ig').value.trim().replace(/^@/,'').toLowerCase(),pin=$('lg-pin').value.trim(),err=$('lg-err');
+ if(!/^[a-z0-9._]{1,30}$/.test(ig)){err.textContent='인스타 아이디를 확인해 주세요. 영어·숫자·점·밑줄만 돼요.';return}
+ if(!/^\d{4}$/.test(pin)){err.textContent='비밀번호는 숫자 4자리예요.';return}
+ if(!SB){err.textContent='연결이 안 돼요. 잠시 뒤 다시 열어 주세요.';return}
+ $('lg-go').disabled=true;err.textContent=mode==='new'?'만드는 중…':'들어가는 중…';
+ try{
+  if(mode==='new'){
+   const r=await fetch(FN,{method:'POST',headers:{'content-type':'application/json',apikey:'sb_publishable_8XIro-VgTZJArtJw4byWsQ_eouAnYBY'},body:JSON.stringify({ig,pin})});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok&&j.error!=='exists'){err.textContent=j.error==='reserved'?'이 아이디는 쓸 수 없어요.':'만들지 못했어요. 잠시 뒤 다시 눌러 주세요.';return}
+   if(j.error==='exists'){const t=await SB.auth.signInWithPassword({email:MAIL(ig),password:PW(pin)});
+    if(t.error){err.textContent='이미 시작한 아이디예요. ‘다시 들어오기’에서 처음 정한 숫자 4자리를 넣어 주세요.';setMode('old');$('lg-err').textContent='이미 시작한 아이디예요. 처음 정한 숫자 4자리를 넣어 주세요.';return}
+    err.textContent='';await afterLogin(t.data.user);return}
+  }
+  const {data,error}=await SB.auth.signInWithPassword({email:MAIL(ig),password:PW(pin)});
+  if(error){err.textContent=mode==='new'?'들어가지 못했어요. 잠시 뒤 다시 눌러 주세요.':'아이디나 숫자 4자리가 맞지 않아요. 처음이시면 ‘처음 시작’을 눌러 주세요.';return}
+  err.textContent='';await afterLogin(data.user);
+ }catch(x){err.textContent='인터넷 연결을 확인해 주세요.'}
+ finally{$('lg-go').disabled=false}
+});
+$('logout').onclick=async()=>{try{await SB.auth.signOut()}catch(e){}USER=null;IG='';S={start:'',days:{},fam:{name:'',members:'',prayer:''}};setMode('old');render();window.scrollTo(0,0)};
+render();
+(async()=>{if(!SB){$('lg-err').textContent='연결이 안 돼요. 잠시 뒤 다시 열어 주세요.';return}
+ const {data}=await SB.auth.getSession();if(data&&data.session)await afterLogin(data.session.user)})();
+}
+</script>
+</body></html>

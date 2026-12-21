@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>하니 챌린지 관리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAF9F5,#1C1A18);--paper:light-dark(#FFFFFF,#272421);--ink:light-dark(#141413,#F2EEE6);--soft:light-dark(#6F6C64,#B5B0A5);--line:light-dark(#E6E2D8,#3E3A35);--acc:#D97757;--accbg:light-dark(#FBEDE6,#3A2A23);--band:light-dark(#F3E6DA,#2B2520);--ok:light-dark(#3E7B4F,#8FCB9C);--okbg:light-dark(#E6F1E8,#22342A)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+header{background:var(--band);padding:22px 16px 24px}
+.in{max-width:760px;margin:0 auto}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.1;margin:0;font-weight:900;letter-spacing:-1px}
+.date{color:var(--acc);font-weight:800;font-size:15px;margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.stats div{background:var(--paper);border-radius:16px;padding:10px 12px}
+.stats b{display:block;font-size:28px;font-weight:900;line-height:1.1}
+.stats span{font-size:13px;font-weight:700;color:var(--soft)}
+.stats .a b{color:var(--acc)}.stats .g b{color:var(--ok)}
+main{max-width:760px;margin:0 auto;padding:0 16px 48px}
+section{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+h2{font-size:20px;margin:0 0 6px;font-weight:900}
+label{display:block;font-weight:800;font-size:14px;margin-top:10px}
+input{font:inherit;font-size:16px;min-height:44px;width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper);color:var(--ink)}
+.btn{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;padding:8px 16px;cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.err{color:#B3412A;font-weight:800;min-height:1.4em;margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tools input{flex:1 1 180px}
+.tab{min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;font-size:14px;padding:4px 14px;cursor:pointer}
+.tab.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.id{font-size:18px;font-weight:900;overflow-wrap:anywhere}
+.nm{color:var(--soft);font-weight:700;font-size:14px}
+.meta{font-weight:800;font-size:15px}.meta em{font-style:normal;color:var(--acc)}
+.tg{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px;background:var(--line);color:var(--soft)}
+.tg.on{background:var(--acc);color:#fff}.tg.goal{background:var(--okbg);color:var(--ok)}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:10px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--acc)}
+.goal .bar i{background:var(--ok)}
+.dots{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;margin-top:10px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.dots i.y{background:var(--acc)}.dots i.t{outline:2px solid var(--ink)}
+details{margin-top:8px;font-size:14px}summary{cursor:pointer;font-weight:800;color:var(--soft);min-height:32px}
+.pr{white-space:pre-wrap;margin:4px 0 0}
+.empty{text-align:center;color:var(--soft);font-weight:700;padding:24px 8px}
+.hidden{display:none!important}
+.note{font-size:13px;color:var(--soft);font-weight:700;margin-top:12px}
+</style></head><body>
+<header><div class="in">
+ <p class="date" id="hdate"></p>
+ <h1>70일 챌린지 참여 현황</h1>
+ <div class="stats">
+  <div><b id="s-all">0</b><span>참여 가정</span></div>
+  <div class="a"><b id="s-today">0</b><span>오늘 체크</span></div>
+  <div><b id="s-week">0</b><span>3일 안에 체크</span></div>
+  <div class="g"><b id="s-goal">0</b><span>40일 달성</span></div>
+ </div>
+</div></header>
+<main>
+ <section id="login">
+  <h2>하니만 들어오는 곳이에요</h2>
+  <form id="lf">
+   <label for="ig">인스타 아이디</label><input id="ig" value="haeny_1004" autocomplete="username" autocapitalize="off">
+   <label for="pin">비밀번호 (숫자 4자리)</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password">
+   <div class="btns"><button class="btn main" type="submit" id="go">들어가기</button><button class="btn" type="button" id="first">처음 한 번 만들기</button></div>
+   <p class="err" id="err" aria-live="polite"></p>
+  </form>
+ </section>
+ <div id="board" class="hidden">
+  <div class="tools">
+   <input id="q" type="search" placeholder="아이디나 가정 이름 찾기" aria-label="찾기">
+   <button class="tab on" data-f="all">전체</button><button class="tab" data-f="todo">오늘 아직</button><button class="tab" data-f="quiet">3일 넘게 쉼</button><button class="tab" data-f="goal">40일 달성</button>
+  </div>
+  <div id="list"></div>
+  <p class="note"><span id="status"></span> <button class="tab" id="reload" type="button">새로고침</button> <button class="tab" id="out" type="button">로그아웃</button></p>
+ </div>
+</main>
+<script>
+{
+const URL_='https://csyyygamfimtzzyvxsti.supabase.co',KEY='sb_publishable_8XIro-VgTZJArtJw4byWsQ_eouAnYBY',GOAL=40,TOTAL=70;
+const SB=window.supabase.createClient(URL_,KEY);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=k=>{const[a,b,c]=String(k).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
+const add=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return key(d)};
+const diff=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
+const md=k=>{const d=pd(k);return (d.getMonth()+1)+'/'+d.getDate()};
+const TK=key(new Date());
+let ROWS=[],filter='all';
+const done=(r,k)=>{const d=r.days&&r.days[k];return !!(d&&((d.steps&&d.steps.length)||d.manual))};
+function info(r){
+ if(!r.start)return{n:0,m:0,last:'',pre:true};
+ const end=add(r.start,TOTAL-1),ks=Object.keys(r.days||{}).filter(k=>k>=r.start&&k<=end&&k<=TK&&done(r,k)).sort();
+ return{end,n:diff(TK,r.start)+1,m:ks.length,last:ks[ks.length-1]||'',today:done(r,TK),goal:ks.length>=GOAL};
+}
+function card(r){
+ const f=info(r),pct=Math.min(100,f.m/GOAL*100);
+ let meta=f.pre?'아직 시작일 안 정함':TK<r.start?`${md(r.start)} 시작 · D-${diff(r.start,TK)}`:TK>f.end?`70일 마침 · 체크 <em>${f.m}일</em>`:`70일 중 ${f.n}일째 · 체크 <em>${f.m}일</em>`;
+ let dots='';if(r.start)for(let i=0;i<TOTAL;i++){const k=add(r.start,i);dots+=`<i class="${done(r,k)?'y':''}${k===TK?' t':''}"></i>`}
+ const quiet=f.last?diff(TK,f.last):null;
+ return `<section class="${f.goal?'goal':''}"><div class="top"><div><div class="id">@${esc(r.ig)}</div>${r.fam_name?`<div class="nm">${esc(r.fam_name)}${r.members?' · '+esc(r.members):''}</div>`:''}<div class="meta">${meta}</div></div>
+ <div>${f.goal?'<span class="tg goal">40일 달성 · 앱 드리기</span> ':''}<span class="tg${f.today?' on':''}">${f.today?'오늘 ✓':f.last?'마지막 '+md(f.last)+(quiet>1?' ('+quiet+'일 전)':''):'아직 체크 없음'}</span></div></div>
+ ${r.start?`<div class="bar"><i style="width:${pct}%"></i></div><div class="nm">${f.m} / ${GOAL}일${f.goal?'':' · 40일까지 '+(GOAL-f.m)+'일'}</div><div class="dots">${dots}</div>`:''}
+ ${r.prayer?`<details><summary>기도제목 보기</summary><p class="pr">${esc(r.prayer)}</p></details>`:''}</section>`;
+}
+function render(){
+ const d=new Date();$('hdate').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'[d.getDay()]+'요일';
+ const I=new Map(ROWS.map(r=>[r,info(r)]));
+ $('s-all').textContent=ROWS.length;
+ $('s-today').textContent=ROWS.filter(r=>I.get(r).today).length;
+ $('s-week').textContent=ROWS.filter(r=>I.get(r).last&&diff(TK,I.get(r).last)<=2).length;
+ $('s-goal').textContent=ROWS.filter(r=>I.get(r).goal).length;
+ const q=$('q').value.trim().toLowerCase().replace(/^@/,'');
+ let s=ROWS.filter(r=>!q||String(r.ig).toLowerCase().includes(q)||String(r.fam_name).toLowerCase().includes(q));
+ if(filter==='todo')s=s.filter(r=>{const f=I.get(r);return r.start&&r.start<=TK&&TK<=f.end&&!f.today});
+ if(filter==='quiet')s=s.filter(r=>{const f=I.get(r);return r.start&&r.start<=TK&&TK<=f.end&&(!f.last||diff(TK,f.last)>=3)});
+ if(filter==='goal')s=s.filter(r=>I.get(r).goal);
+ s.sort((a,b)=>I.get(b).m-I.get(a).m||String(a.ig).localeCompare(String(b.ig)));
+ $('list').innerHTML=s.length?s.map(card).join(''):`<section class="empty">${ROWS.length?'해당하는 가정이 없어요.':'아직 시작한 가정이 없어요. 앱 링크를 나누면 여기에 하나씩 모여요.'}</section>`;
+}
+async function load(){
+ $('status').textContent='불러오는 중…';
+ const {data,error}=await SB.from('families').select('ig,fam_name,members,prayer,start,days,updated_at').order('updated_at',{ascending:false});
+ if(error){$('status').textContent='불러오지 못했어요. 새로고침을 눌러 주세요.';return}
+ const {data:me}=await SB.rpc('is_admin');
+ if(!me){$('status').textContent='아직 관리자 확인 전이에요. 하니 계정으로 만들었다고 Claude에게 말해 주세요. 그 전에는 본인 기록만 보여요.'}
+ else $('status').textContent='방금 불러왔어요 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+ ROWS=data||[];render();
+}
+async function enter(user){$('login').classList.add('hidden');$('board').classList.remove('hidden');await load()}
+const mail=ig=>ig+'@ig.haeny70.app';
+$('lf').addEventListener('submit',async e=>{e.preventDefault();
+ const ig=$('ig').value.trim().replace(/^@/,'').toLowerCase(),pin=$('pin').value.trim();
+ if(!/^\d{4}$/.test(pin)){$('err').textContent='숫자 4자리를 넣어 주세요.';return}
+ const {data,error}=await SB.auth.signInWithPassword({email:mail(ig),password:'haeny70-'+pin});
+ if(error){$('err').textContent='아이디나 숫자 4자리가 맞지 않아요.';return}
+ $('err').textContent='';enter(data.user);
+});
+$('first').onclick=async()=>{
+ const ig=$('ig').value.trim().replace(/^@/,'').toLowerCase(),pin=$('pin').value.trim();
+ if(!/^\d{4}$/.test(pin)){$('err').textContent='쓸 숫자 4자리를 먼저 넣어 주세요.';return}
+ const r=await fetch(URL_+'/functions/v1/signup',{method:'POST',headers:{'content-type':'application/json',apikey:KEY},body:JSON.stringify({ig,pin,admin:true})});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){$('err').textContent=j.error==='exists'?'이미 만들어진 아이디예요. 들어가기를 눌러 주세요.':'만들지 못했어요. 잠시 뒤 다시 눌러 주세요.';return}
+ $('err').textContent='만들었어요! 이제 들어가기를 눌러 주세요.';
+};
+$('q').addEventListener('input',render);
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('reload').onclick=load;
+$('out').onclick=async()=>{await SB.auth.signOut();location.reload()};
+render();
+SB.auth.getSession().then(({data})=>{if(data&&data.session)enter(data.session.user)});
+}
+</script>
+</body></html>
