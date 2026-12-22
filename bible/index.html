@@ -106,6 +106,16 @@ footer .btn+.btn{margin-top:10px}
    같은 이야기의 다른 나이용은 versions에 하나 더 넣으면 돼요(dir = 파일 폴더, 그 안에 video.mp4, poster.jpg).
    두 가지부터 제목 아래에 나이 고르기 단추가 나와요. */
 const STORIES=[{
+ id:'shepherds',title:'목자들이 기쁜 소식을 들었어요',
+ app:{url:'../sound/',img:'../sound/icon-192.png',name:'소리 그림책',note:'목자와 천사를 누르면 소리와 이야기가 나와요'},versions:[{
+ age:'다 같이',dir:'shepherds',about:'1분 34초 · 누가복음 2장 8~20절 이야기 · 크리스마스',
+ tip:'처음부터 끝까지 동화구연으로 읽어 줘요. 목소리는 AI로 만들었어요. 천사와 목자의 모습, 모닥불, 달님, 구유 곁의 양은 상상해서 그렸어요.',
+ verse:'무서워하지 말라 보라 내가 온 백성에게 미칠 <em>큰 기쁨의 좋은 소식을</em> 너희에게 전하노라',
+ ref:'누가복음 2:10 중에서 · 개역개정',
+ todo:['양이 나오면 손가락으로 콕! 짚으며 “메에~” 하기','“후다닥, 후다닥!” 소리에 맞춰 제자리에서 발 구르기','“예수님이 태어나셨어요!” 하고 서로 꼬옥~ 안아 주기'],
+ pray:'하나님, 기쁜 소식을 들려주셔서 고마워요. 무서울 때에도 우리 ○○이와 함께해 주세요. 아멘',
+ sheets:[{name:'양 찾기·길 따라가기·색칠 활동지',note:'A4 3장 · 가위질 없이 바로 해요',file:'activity',n:3}]
+}]},{
  id:'christmas',title:'아기 예수님이 태어나셨어요',
  app:{url:'../sound/',img:'../sound/icon-192.png',name:'소리 그림책',note:'그림을 누르면 소리와 이야기가 나와요'},versions:[{
  age:'다 같이',dir:'christmas',gift:true,about:'1분 26초 · 누가복음 2장 이야기 · 크리스마스',
