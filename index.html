@@ -123,7 +123,8 @@ details[open] .hy-sum b::after{content:" ⌄"}
 .hy{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-height:64px}
 .hy .pl{width:44px;height:44px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-size:18px;font-weight:900}
 .hy.on{border-color:var(--acc)}.hy.on .pl{background:var(--acc);color:#fff}
-.hy b{font-size:17px}.hy small{display:block;color:var(--soft);font-weight:700;font-size:13px}
+.hy b{font-size:17px}
+.hy-t .btns{margin-top:6px}.kid{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;margin-left:4px}.hy small{display:block;color:var(--soft);font-weight:700;font-size:13px}
 </style></head><body>
 <header><div class="in">
  <div><h1>우리 아기<br>70일 가정 축복 챌린지</h1>
@@ -156,6 +157,7 @@ details[open] .hy-sum b::after{content:" ⌄"}
  <section class="dc" id="dc">
   <div class="dn"><button class="btn" id="dprev" aria-label="전날 내용">‹</button><span class="dl" id="dlab"></span><button class="btn" id="dnext" aria-label="다음 날 내용">›</button></div>
   <div id="dbody"></div>
+  <div id="hy-today"></div>
  </section>
  <section aria-live="polite">
   <div class="stamp" id="stamp">아멘</div>
@@ -314,6 +316,7 @@ function renderDay(){
  <div class="pr"><small>몸짓 하나</small><p>${x.g}</p></div>
  <div class="pr"><small>축복기도</small><p>${x.p}</p></div>
  <details><summary>이번 열흘 엄마 마음 · 작은 실천</summary><p>${t.h}</p><p><b>작은 실천</b> ${t.s}</p></details>`;
+ if(window.hyToday)window.hyToday(x.th,vd,dk);
  $('dprev').disabled=vd<=1;$('dnext').disabled=vd>=TOTAL;
 }
 function boot(){
@@ -407,14 +410,27 @@ render();
 {
 // 오르골 소리는 브라우저가 직접 만들어요(녹음 파일 없음). 모두 저작권 기간이 끝난 옛 선율이에요.
 const HYMNS=[
- {no:109,t:'고요한 밤 거룩한 밤',by:'프란츠 그루버 곡, 1818년',beat:.6,mel:[[79,1.5],[81,.5],[79,1],[76,3],[79,1.5],[81,.5],[79,1],[76,3],[86,2],[86,1],[83,3],[84,2],[84,1],[79,3],[81,2],[81,1],[84,1.5],[83,.5],[81,1],[79,1.5],[81,.5],[79,1],[76,3],[81,2],[81,1],[84,1.5],[83,.5],[81,1],[79,1.5],[81,.5],[79,1],[76,3],[86,2],[86,1],[89,1.5],[86,.5],[83,1],[84,3],[88,3],[84,1],[79,1],[76,1],[79,1.5],[77,.5],[74,1],[72,4]]},
- {no:305,t:'나 같은 죄인 살리신',by:'미국 민요 선율, 1830년대',beat:.62,mel:[[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[67,2],[64,1],[62,2],[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[74,5],[71,1],[74,1.5],[71,.5],[74,.5],[71,.5],[67,2],[62,1],[64,1.5],[67,.5],[67,.5],[64,.5],[62,2],[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[67,5]]},
- {no:563,t:'예수 사랑하심을',by:'W. B. 브래드버리 곡, 1862년',beat:.56,mel:[[67,1],[64,1],[64,1],[62,1],[64,1],[67,1],[67,2],[69,1],[69,1],[72,1],[69,1],[69,1],[67,1],[67,2],[67,1],[64,1],[64,1],[62,1],[64,1],[67,1],[67,2],[69,1],[69,1],[67,1],[60,1],[64,1],[62,1],[60,2],[67,2],[64,1],[67,1],[69,1],[72,3],[67,2],[64,1],[60,1],[64,1],[62,3],[67,2],[64,1],[67,1],[69,1],[72,3],[69,1],[67,1],[60,1],[64,1.5],[62,.5],[60,3]]}];
+ {no:1,t:'만복의 근원 하나님',by:'제네바 시편가 선율, 1551년',kid:false},
+ {no:109,t:'고요한 밤 거룩한 밤',by:'프란츠 그루버 곡, 1818년',kid:true,beat:0.6,mel:[[79,1.5],[81,.5],[79,1],[76,3],[79,1.5],[81,.5],[79,1],[76,3],[86,2],[86,1],[83,3],[84,2],[84,1],[79,3],[81,2],[81,1],[84,1.5],[83,.5],[81,1],[79,1.5],[81,.5],[79,1],[76,3],[81,2],[81,1],[84,1.5],[83,.5],[81,1],[79,1.5],[81,.5],[79,1],[76,3],[86,2],[86,1],[89,1.5],[86,.5],[83,1],[84,3],[88,3],[84,1],[79,1],[76,1],[79,1.5],[77,.5],[74,1],[72,4]]},
+ {no:114,t:'그 어린 주 예수',by:'19세기 말 미국 성탄 찬송',kid:true},
+ {no:115,t:'기쁘다 구주 오셨네',by:'헨델 선율을 바탕으로 한 1839년 편곡',kid:true},
+ {no:123,t:'저 들 밖에 한밤중에',by:'영국 전래 성탄 캐럴',kid:true},
+ {no:288,t:'예수를 나의 구주 삼고',by:'피비 냅 곡, 1873년',kid:false},
+ {no:305,t:'나 같은 죄인 살리신',by:'미국 민요 선율, 1830년대',kid:false,beat:0.62,mel:[[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[67,2],[64,1],[62,2],[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[74,5],[71,1],[74,1.5],[71,.5],[74,.5],[71,.5],[67,2],[62,1],[64,1.5],[67,.5],[67,.5],[64,.5],[62,2],[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[67,5]]},
+ {no:369,t:'죄 짐 맡은 우리 구주',by:'찰스 컨버스 곡, 1868년',kid:false},
+ {no:382,t:'너 근심 걱정 말아라',by:'W. S. 마틴 곡, 1904년',kid:false},
+ {no:412,t:'내 영혼의 그윽히 깊은 데서',by:'W. G. 쿠퍼 곡, 1889년',kid:false},
+ {no:413,t:'내 평생에 가는 길',by:'필립 블리스 곡, 1876년',kid:false},
+ {no:478,t:'참 아름다워라',by:'영국 전래 선율',kid:true},
+ {no:563,t:'예수 사랑하심을',by:'W. B. 브래드버리 곡, 1862년',kid:true,beat:0.56,mel:[[67,1],[64,1],[64,1],[62,1],[64,1],[67,1],[67,2],[69,1],[69,1],[72,1],[69,1],[69,1],[67,1],[67,2],[67,1],[64,1],[64,1],[62,1],[64,1],[67,1],[67,2],[69,1],[69,1],[67,1],[60,1],[64,1],[62,1],[60,2],[67,2],[64,1],[67,1],[69,1],[72,3],[67,2],[64,1],[60,1],[64,1],[62,3],[67,2],[64,1],[67,1],[69,1],[72,3],[69,1],[67,1],[60,1],[64,1.5],[62,.5],[60,3]]}];
+// 열흘 주제마다 어울리는 곡(장 번호). 날마다 차례로 바뀌어요.
+const BYTHEME={1:[563,478,1],2:[382,413,412],3:[563,288,478],4:[369,563,305],5:[369,305,288],6:[382,1,412],7:[413,382,288]};
+const XMAS=[109,114,115,123];
 const midi=n=>440*2**((n-69)/12);
 function bell(c,out,t,n,v,d){[[1,1],[2,.33],[4.02,.14]].forEach(([m,a])=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*a,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d/(m**.6));g.connect(out);const o=c.createOscillator();o.type='sine';o.frequency.value=midi(n)*m;o.connect(g);o.start(t);o.stop(t+d)})}
 let ctx=null,cur=-1,tm=null;
 const list=document.getElementById('hy-list');
-function draw(){list.innerHTML=HYMNS.map((h,i)=>`<button class="hy${i===cur?' on':''}" data-h="${i}" aria-pressed="${i===cur}"><span class="pl" aria-hidden="true">${i===cur?'■':'▶'}</span><span><b>${h.no}장 · ${h.t}</b><small>${i===cur?'듣는 중 · 한 번 더 누르면 멈춰요':h.by}</small></span></button>`).join('')}
+function draw(){if(window.hyRefresh)setTimeout(window.hyRefresh);list.innerHTML=HYMNS.map((h,i)=>!h.mel?'':`<button class="hy${i===cur?' on':''}" data-h="${i}" aria-pressed="${i===cur}"><span class="pl" aria-hidden="true">${i===cur?'■':'▶'}</span><span><b>${h.no}장 · ${h.t}</b><small>${i===cur?'듣는 중 · 한 번 더 누르면 멈춰요':h.by}</small></span></button>`).join('')}
 function stop(){clearTimeout(tm);if(ctx){try{ctx.close()}catch(e){}}ctx=null;cur=-1;draw()}
 function play(i){stop();const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
  ctx=new A();cur=i;draw();const h=HYMNS[i],out=ctx.createGain();out.gain.value=.8;out.connect(ctx.destination);
@@ -423,6 +439,24 @@ function play(i){stop();const A=window.AudioContext||window.webkitAudioContext;i
 list.addEventListener('click',e=>{const x=e.target.closest('[data-h]');if(!x)return;const i=+x.dataset.h;i===cur?stop():play(i)});
 document.getElementById('hymns').addEventListener('toggle',e=>{if(!e.target.open)stop()},true);
 draw();
+const byNo=n=>HYMNS.findIndex(h=>h.no===n);
+let shift=0,lastKey='',LA=null;
+const refresh=()=>{if(LA)window.hyToday(...LA)};window.hyRefresh=refresh;
+window.hyToday=(th,vd,dk)=>{
+ LA=[th,vd,dk];const box=document.getElementById('hy-today');if(!box)return;
+ const md=dk.slice(5),xmas=md>='12-18'&&md<='12-25';
+ const pool=xmas?XMAS:(BYTHEME[th]||[563]);
+ const key=th+'_'+vd;if(key!==lastKey){shift=0;lastKey=key}
+ const no=pool[(vd-1+shift)%pool.length],i=byNo(no),h=HYMNS[i];
+ box.innerHTML=`<div class="pr hy-t"><small>${xmas?'성탄 주간 찬양':'오늘 말씀과 어울리는 찬양'} · 참고용</small>
+  <p><b>${h.no}장 ${h.t}</b>${h.kid?' <span class="kid">아이와 함께</span>':''}</p>
+  <div class="btns">${h.mel?`<button class="btn" data-hp="${i}">${i===cur?'■ 멈추기':'▶ 오르골로 듣기'}</button>`:'<span class="sub">찬송가책 '+h.no+'장을 펴 주세요</span>'}${pool.length>1?'<button class="btn" data-hn="1">다른 곡</button>':''}</div></div>`;
+};
+document.getElementById('hy-today').addEventListener('click',e=>{
+ const p=e.target.closest('[data-hp]'),n=e.target.closest('[data-hn]');
+ if(p){const i=+p.dataset.hp;i===cur?stop():play(i)}else if(n){stop();shift++}else return;
+ refresh();
+});
 }
 </script>
 </body></html>
