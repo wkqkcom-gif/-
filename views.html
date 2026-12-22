@@ -57,16 +57,16 @@ async function load(){
  const{data:me}=await SB.rpc('is_admin');
  if(!me){$('board').hidden=true;$('msg').textContent='아직 관리자로 켜지지 않은 계정이에요. Claude에게 “관리자 켜 줘”라고 말해 주세요.';return}
  try{localStorage.setItem('haeny-owner','1')}catch(e){}
- let V,W;try{[V,W]=await Promise.all([all('story_views','day,story,kind,n'),all('story_seen','id,day,story,name,created_at'),titles()])}catch(e){$('msg').textContent='불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';return}
+ let V,W;try{[V,W]=await Promise.all([all('story_views','day,story,kind,n'),all('story_seen','id,day,story,name,child,created_at'),titles()])}catch(e){$('msg').textContent='불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';return}
  const t=day(0),w=day(6),open=x=>x.story==='bible',play=x=>x.kind==='play';
  $('msg').textContent='';$('board').hidden=false;
  $('s1').textContent=sum(V,x=>x.day===t&&open(x));$('s2').textContent=sum(V,x=>x.day===t&&play(x));$('s3').textContent=W.filter(x=>x.day===t).length;
  W.sort((a,b)=>b.id-a.id);
- $('who').innerHTML=W.slice(0,100).map(x=>`<li><div><b>${esc(x.name)}</b><span>${md(x.day)} · ${name(x.story)}</span></div><button data-id="${x.id}" aria-label="${esc(x.name)} 지우기">지우기</button></li>`).join('')||'<li>아직 없어요. 남겨 주는 분이 생기면 여기에 보여요.</li>';
+ $('who').innerHTML=W.slice(0,100).map(x=>`<li><div><b>${esc(x.name)}${x.child?' · '+esc(x.child):''}</b><span>${md(x.day)} · ${name(x.story)}</span></div><button data-id="${x.id}" aria-label="${esc(x.name)} 지우기">지우기</button></li>`).join('')||'<li>아직 없어요. 남겨 주는 분이 생기면 여기에 보여요.</li>';
  $('st').innerHTML=[...new Set(V.map(x=>x.story))].sort((a,b)=>sum(V,x=>x.story===b)-sum(V,x=>x.story===a)).map(s=>{const f=x=>x.story===s;return`<tr><td>${name(s)}</td><td>${sum(V,x=>f(x)&&x.day===t)}</td><td>${sum(V,x=>f(x)&&x.day>=w)}</td><td>${sum(V,f)}</td></tr>`}).join('')||'<tr><td colspan="4">아직 기록이 없어요.</td></tr>';
  $('dy').innerHTML=Array.from({length:14},(_,i)=>day(i)).map(d=>`<tr><td>${md(d)}</td><td>${sum(V,x=>x.day===d&&open(x))}</td><td>${sum(V,x=>x.day===d&&play(x))}</td><td>${W.filter(x=>x.day===d).length}</td></tr>`).join('');
 }
-$('who').onclick=async e=>{const b=e.target.closest('button');if(!b||!confirm('이 이름을 지울까요? 되돌릴 수 없어요.'))return;const{error}=await SB.from('story_seen').delete().eq('id',b.dataset.id);if(error)alert('지우지 못했어요.');else load()};
+$('who').onclick=async e=>{const b=e.target.closest('button');if(!b||!confirm('이 기록을 지울까요? 되돌릴 수 없어요.'))return;const{error}=await SB.from('story_seen').delete().eq('id',b.dataset.id);if(error)alert('지우지 못했어요.');else load()};
 $('lf').onsubmit=async e=>{e.preventDefault();const ig=$('ig').value.trim().replace(/^@/,'').toLowerCase();
  const{error}=await SB.auth.signInWithPassword({email:ig+'@ig.haeny70.app',password:'haeny70-'+$('pin').value.trim()});
  if(error){$('msg').textContent='아이디나 숫자 4자리가 맞지 않아요.';return}load()};

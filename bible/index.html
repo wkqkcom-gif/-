@@ -65,14 +65,15 @@ video{display:block;width:100%;aspect-ratio:4/5;border-radius:20px;background:va
 .pages img{display:block;width:100%;aspect-ratio:210/297;object-fit:cover;background:#fff;border-radius:8px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 18px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:400 18px/1.3 Jua,sans-serif;text-decoration:none;cursor:pointer}
 .seen{margin-top:20px;padding:20px;border-radius:20px;background:var(--paper)}
-.seen label{font-size:20px}
+.seen .j{font-size:20px}
 .seen p{margin:4px 0 12px;font-size:15px;color:var(--soft)}
-.seen .msg{margin:10px 0 0}
-.row{display:flex;gap:8px}
-.row input{flex:1;min-width:0;min-height:50px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:16px "Noto Sans KR",sans-serif}
-.row button{min-height:50px;padding:8px 18px;border:0;border-radius:14px;background:var(--red);color:#fff;font:400 18px/1.2 Jua,sans-serif;cursor:pointer}
-.row button:disabled{background:var(--soft)}
-.row input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seen .msg{margin:10px 0 0}.seen .msg:empty{display:none}
+.seen label{display:block;font-weight:700;font-size:15px}
+.seen label span{font-weight:400;color:var(--soft)}
+.seen input{display:block;width:100%;min-height:50px;margin:4px 0 14px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:16px "Noto Sans KR",sans-serif}
+.seen button{width:100%;min-height:50px;padding:8px 18px;border:0;border-radius:14px;background:var(--red);color:#fff;font:400 18px/1.2 Jua,sans-serif;cursor:pointer}
+.seen button:disabled{background:var(--soft)}
+.seen input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .vid{position:relative}
 .play{position:absolute;inset:0;width:100%;border:0;border-radius:20px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 12px 24%}
 .play span{background:var(--red);color:#fff;font:400 20px/1.2 Jua,sans-serif;padding:16px 24px;border-radius:999px}
@@ -96,7 +97,7 @@ footer .btn+.btn{margin-top:10px}
 <button class="btn fill" id="share" type="button">다른 가정에 보내기</button>
 <a class="btn" href="https://www.instagram.com/haeny_1004/">인스타 @haeny_1004</a>
 <p class="small">활동지가 안 열리면 화면 구석의 점 세 개(⋯)를 누르고 ‘외부 브라우저에서 열기’를 골라 주세요. 이야기 글은 성경 내용을 아이 눈높이로 쉽게 풀어 쓴 것이고, 말씀 구절은 개역개정이에요.</p>
-<p class="small">이 페이지는 하루에 몇 번 열리고 재생됐는지 숫자만 세요. 누가 봤는지는 ‘오늘 봤어요’에 직접 남긴 분만 알 수 있어요. 남긴 이름을 지우고 싶으면 인스타로 말해 주세요.</p>
+<p class="small">이 페이지는 하루에 몇 번 열리고 재생됐는지 숫자만 세요. 누가 봤는지는 ‘오늘 봤어요’에 직접 남긴 분만 알 수 있어요. 남긴 내용을 지우고 싶으면 인스타로 말해 주세요.</p>
 </footer></div>
 <script>
 /* 새 이야기는 STORIES 맨 앞에 하나 더 넣으면 돼요. 두 편부터 위쪽에 고르기 그림이 나와요.
@@ -142,10 +143,12 @@ const body=v=>`<p class="about">${v.about}</p>
 <h3>오늘의 말씀</h3><p class="verse">${v.verse}</p><p class="ref">${v.ref}</p>
 <h3>보고 나서 이렇게 해 봐요</h3><ul class="do">${v.todo.map(t=>`<li>${t}</li>`).join('')}</ul>
 <div class="pray"><div class="j">한 줄 기도</div><p>${v.pray}</p></div>
-<form class="seen" data-s="${sid(v)}"><label class="j" for="nm-${sid(v)}">오늘 봤어요 🩷</label>
-<p>남기고 싶은 분만 남겨 주세요. 그냥 보고 가셔도 괜찮아요. 이름은 하니만 볼 수 있어요.</p>
-<div class="row"><input id="nm-${sid(v)}" maxlength="30" autocomplete="off" autocapitalize="off" placeholder="별명이나 인스타 아이디"><button type="submit">남기기</button></div>
-<p class="msg" role="status">아이 이름 말고 엄마 아빠 별명으로 적어 주세요.</p></form>
+<form class="seen" data-s="${sid(v)}"><div class="j">오늘 봤어요 🩷</div>
+<p>남기고 싶은 분만 남겨 주세요. 그냥 보고 가셔도 괜찮아요. 적은 내용은 하니만 볼 수 있어요.</p>
+<label for="nm-${sid(v)}">인스타 아이디</label><input id="nm-${sid(v)}" name="ig" maxlength="30" autocomplete="off" autocapitalize="off" placeholder="예: haeny_1004">
+<label for="ch-${sid(v)}">아이 이름 <span>안 적어도 돼요</span></label><input id="ch-${sid(v)}" name="child" maxlength="30" autocomplete="off" placeholder="성은 빼고 이름이나 태명만">
+<button type="submit">남기기</button>
+<p class="msg" role="status"></p></form>
 ${v.sheets.length?'<h3>활동지</h3>':''}${v.sheets.map(h=>`<div class="sheet"><b>${h.name}</b><span>${h.note}</span>
 <div class="pages">${Array.from({length:h.n},(_,i)=>`<a href="${v.dir}/${h.file}-${i+1}.jpg"><img loading="lazy" src="${v.dir}/${h.file}-${i+1}-s.jpg" alt="${h.name} ${i+1}쪽 크게 보기"></a>`).join('')}</div>
 <a class="btn" href="${v.dir}/${h.file}.pdf">인쇄용 PDF 열기</a>${h.extra?`<a class="more" href="${v.dir}/${h.extra.file}">${h.extra.name}</a>`:''}</div>`).join('')}`;
@@ -171,10 +174,10 @@ function count(story,kind){const k='haeny-count:'+story+':'+kind,d=new Date().to
  if(!LIVE||get('haeny-owner')||get(k)===d)return;put(k,d);rpc('log_story_view',{p_story:story,p_kind:kind}).catch(()=>{})}
 count('bible','open');
 vs.forEach(v=>v.addEventListener('play',()=>count(v.dataset.s,'play')));
-document.querySelectorAll('.seen').forEach(f=>{const i=f.querySelector('input'),b=f.querySelector('button'),m=f.querySelector('.msg');i.value=get('haeny-name')||'';
- f.onsubmit=async e=>{e.preventDefault();const n=i.value.trim();if(!n){m.textContent='별명이나 인스타 아이디를 적어 주세요.';i.focus();return}
-  b.disabled=true;let ok=false;try{const r=await rpc('say_story_seen',{p_story:f.dataset.s,p_name:n});ok=r.ok&&await r.json()===true}catch(e){}
-  b.disabled=false;if(ok){put('haeny-name',n);b.textContent='남겼어요';b.disabled=true;m.textContent='고마워요! 하니에게 잘 전해졌어요 🩷'}else m.textContent='지금은 남기지 못했어요. 조금 뒤에 다시 눌러 주세요.'}});
+document.querySelectorAll('.seen').forEach(f=>{const i=f.elements.ig,c=f.elements.child,b=f.querySelector('button'),m=f.querySelector('.msg');i.value=get('haeny-name')||'';c.value=get('haeny-child')||'';
+ f.onsubmit=async e=>{e.preventDefault();const n=i.value.trim().replace(/^@/,''),h=c.value.trim();if(!n){m.textContent='인스타 아이디를 적어 주세요. 없으면 별명도 괜찮아요.';i.focus();return}
+  b.disabled=true;let ok=false;try{const r=await rpc('say_story_seen',{p_story:f.dataset.s,p_name:n,p_child:h});ok=r.ok&&await r.json()===true}catch(e){}
+  b.disabled=false;if(ok){put('haeny-name',n);put('haeny-child',h);b.textContent='남겼어요';b.disabled=true;m.textContent='고마워요! 하니에게 잘 전해졌어요 🩷'}else m.textContent='지금은 남기지 못했어요. 조금 뒤에 다시 눌러 주세요.'}});
 $('share').onclick=async()=>{const url=location.origin+location.pathname,b=$('share');
  if(navigator.share){try{await navigator.share({title:'아이랑 보는 성경 이야기',url});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);b.textContent='링크를 복사했어요'}catch(e){prompt('이 링크를 복사해 주세요',url)}
