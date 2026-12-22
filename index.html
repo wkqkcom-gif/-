@@ -316,7 +316,7 @@ function renderDay(){
  <div class="pr"><small>몸짓 하나</small><p>${x.g}</p></div>
  <div class="pr"><small>축복기도</small><p>${x.p}</p></div>
  <details><summary>이번 열흘 엄마 마음 · 작은 실천</summary><p>${t.h}</p><p><b>작은 실천</b> ${t.s}</p></details>`;
- if(window.hyToday)window.hyToday(x.th,vd,dk);
+ window.__hyLA=[x.th,vd,dk];if(window.hyToday)window.hyToday(x.th,vd,dk);
  $('dprev').disabled=vd<=1;$('dnext').disabled=vd>=TOTAL;
 }
 function boot(){
@@ -457,6 +457,7 @@ document.getElementById('hy-today').addEventListener('click',e=>{
  if(p){const i=+p.dataset.hp;i===cur?stop():play(i)}else if(n){stop();shift++}else return;
  refresh();
 });
+if(window.__hyLA)window.hyToday(...window.__hyLA);
 }
 </script>
 </body></html>
