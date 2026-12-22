@@ -37,6 +37,17 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .about{margin:4px 0 14px;color:var(--soft)}
 video{display:block;width:100%;aspect-ratio:4/5;border-radius:20px;background:var(--sand)}
 .tip{margin:12px 0 0;color:var(--soft);font-size:15px}
+.play.gift{flex-direction:column;gap:6px;background:radial-gradient(circle at 50% 42%,#FFF3CF,#F3CFA0 75%);opacity:1}
+.play.gift svg{width:58%;max-width:250px;overflow:visible;animation:giftwig 2.6s ease-in-out infinite}
+.play.gift .lid{transition:transform .8s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:100% 100%}
+.play.gift .pop{opacity:0;transform:translateY(40px) scale(.2);transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s ease-out,opacity .3s}
+.play.gift.open{animation:giftout .5s .8s ease-in forwards;pointer-events:none}
+.play.gift.open svg{animation:none}
+.play.gift.open .lid{transform:translate(28px,-58px) rotate(24deg)}
+.play.gift.open .pop{opacity:1;transform:none}
+@keyframes giftwig{0%,70%,100%{transform:rotate(0)}76%,88%{transform:rotate(-3deg)}82%,94%{transform:rotate(3deg)}}
+@keyframes giftout{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.play.gift svg{animation:none}}
 .story h3{font-size:22px;margin:36px 0 10px}
 .verse{font-family:Jua,sans-serif;font-size:21px;line-height:1.55;margin:0}
 .verse em{font-style:normal;color:var(--red)}
@@ -92,10 +103,19 @@ footer .btn+.btn{margin-top:10px}
    같은 이야기의 다른 나이용은 versions에 하나 더 넣으면 돼요(dir = 파일 폴더, 그 안에 video.mp4, poster.jpg).
    두 가지부터 제목 아래에 나이 고르기 단추가 나와요. */
 const STORIES=[{
+ id:'christmas',title:'아기 예수님이 태어나셨어요',versions:[{
+ age:'다 같이',dir:'christmas',gift:true,about:'1분 26초 · 누가복음 2장 이야기 · 크리스마스',
+ tip:'처음부터 끝까지 동화구연으로 읽어 줘요. 목소리는 AI로 만들었어요. 양이 살금살금 오는 장면은 상상해서 그렸어요.',
+ verse:'오늘 다윗의 동네에 너희를 위하여 <em>구주가 나셨으니</em> 곧 그리스도 주시니라',
+ ref:'누가복음 2:11 · 개역개정',
+ todo:['아기 예수님을 가리키며 “쉿! 코~ 자요” 하고 속삭이기','생신 축하 노래를 부르고 촛불을 후~ 불기','그대로 꼬옥~ 안아 주기'],
+ pray:'예수님, 우리를 찾아와 주셔서 고마워요. 우리 ○○이도 예수님 사랑 안에서 자라게 해 주세요. 아멘',
+ sheets:[{name:'촛불 불기·선물 고르기·색칠 활동지',note:'A4 3장 · 가위질 없이 바로 해요',file:'activity',n:3}]
+}]},{
  id:'noah',title:'노아 할아버지의 방주',
  app:{url:'../sound/',img:'../sound/icon-192.png',name:'소리 그림책',note:'동물을 누르면 소리가 나요'},versions:[{
- age:'아기용',dir:'noah/baby',about:'1분 18초 · 창세기 6~9장 이야기',
- tip:'글을 읽어 주는 목소리는 없고 음악과 뚝딱뚝딱, 동물, 빗소리가 나와요. 화면 글을 엄마 아빠 목소리로 읽어 주세요.',
+ age:'아기용',dir:'noah/baby',about:'1분 42초 · 창세기 6~9장 이야기',
+ tip:'처음부터 끝까지 동화구연으로 읽어 줘요. 목소리는 AI로 만들었어요. 뚝딱뚝딱, 동물, 빗소리도 찾아보세요.',
  verse:'믿음으로 노아는 아직 보이지 않는 일에 경고하심을 받아 경외함으로 방주를 준비하여 <em>그 집을 구원하였으니</em>',
  ref:'히브리서 11:7 상반절 · 개역개정',
  todo:['그림을 보며 “코끼리도 탔네~ 토끼도 탔네~”','아기 이름을 넣어 “우리 ○○이도 탔네!”','그대로 꼬옥~ 안아 주기'],
@@ -104,8 +124,8 @@ const STORIES=[{
   {name:'코팅해서 여러 번 쓰는 활동지',note:'A4 3장 · 가위질은 두 번만',file:'coating',n:3},
   {name:'붙이고 색칠하는 활동지',note:'A4 4장',file:'activity',n:4}]
 },{
- age:'큰 아이용',dir:'noah/kids',about:'1분 48초 · 유치원~초등 저학년 · 창세기 6~9장 이야기',
- tip:'글을 읽어 주는 목소리는 없고 음악과 뚝딱뚝딱, 동물, 빗소리가 나와요. 글을 읽을 줄 알면 아이가 읽어 주고, 엄마 아빠가 들어 주셔도 좋아요.',
+ age:'큰 아이용',dir:'noah/kids',about:'2분 15초 · 유치원~초등 저학년 · 창세기 6~9장 이야기',
+ tip:'처음부터 끝까지 동화구연으로 읽어 줘요. 목소리는 AI로 만들었어요. “네 쌍!” 할 때 같이 세어 보세요.',
  verse:'믿음으로 노아는 아직 보이지 않는 일에 경고하심을 받아 경외함으로 방주를 준비하여 <em>그 집을 구원하였으니</em>',
  ref:'히브리서 11:7 상반절 · 개역개정<br>경외함: 하나님을 크고 귀하게 여기는 마음',
  todo:['“비가 올 때 배 안에서 어떤 마음이었을까?” 같이 이야기해 보기','오늘 해 볼 작은 일 하나 고르기 (먼저 인사하기, 가족 도와주기)','못 한 날에는 내일 다시 해 보기'],
@@ -114,8 +134,9 @@ const STORIES=[{
 }]}];
 const $=id=>document.getElementById(id);
 const sid=v=>v.dir.replace(/\//g,'-');
+const GIFT=`<button class="play gift" type="button"><svg viewBox="0 0 240 230" aria-hidden="true"><g class="pop"><path d="M120 6l13 30 32 3-24 21 7 32-28-17-28 17 7-32-24-21 32-3z" fill="#F6C24F"/><path d="M52 96c-22-16-26-30-15-39 8-6 15 0 15 7 0-7 8-13 15-7 11 9 7 23-15 39zM190 90c-18-13-21-25-12-32 6-5 12 0 12 6 0-6 6-11 12-6 9 7 6 19-12 32z" fill="#E8857A"/></g><rect x="38" y="112" width="164" height="108" rx="14" fill="#D9694A"/><rect x="104" y="112" width="32" height="108" fill="#F8DFA6"/><g class="lid"><path d="M120 82c-34-44-68-24-52-2 9 11 34 8 52 2 18 6 43 9 52-2 16-22-18-42-52 2z" fill="#F2C866"/><rect x="26" y="80" width="188" height="40" rx="12" fill="#C9553A"/><rect x="104" y="80" width="32" height="40" fill="#F8DFA6"/></g></svg><span>톡! 선물을 열어 보세요</span></button>`;
 const body=v=>`<p class="about">${v.about}</p>
-<div class="vid"><video data-s="${sid(v)}" controls playsinline preload="none" poster="${v.dir}/poster.jpg" src="${v.dir}/video.mp4" aria-label="${v.age} 애니메이션"></video><button class="play" type="button"><span>▶&#xFE0E; 눌러서 소리랑 같이 보기</span></button></div>
+<div class="vid"><video data-s="${sid(v)}" controls playsinline preload="none" poster="${v.dir}/poster.jpg" src="${v.dir}/video.mp4" aria-label="${v.age} 애니메이션"></video>${v.gift?GIFT:`<button class="play" type="button"><span>▶&#xFE0E; 눌러서 소리랑 같이 보기</span></button>`}</div>
 <p class="vol">소리가 안 들리면 영상이 나오는 동안 휴대폰 옆 <b>볼륨 올리기</b> 버튼을 눌러 주세요. 무음이나 진동일 때는 미디어 소리도 꺼져 있을 수 있어요.</p>
 <p class="tip">${v.tip}</p>
 <h3>오늘의 말씀</h3><p class="verse">${v.verse}</p><p class="ref">${v.ref}</p>
@@ -139,7 +160,7 @@ if(location.hash){const e=$(location.hash.slice(1));if(e)e.scrollIntoView()}
 const vs=[...document.querySelectorAll('video')];
 vs.forEach(v=>{const b=v.parentNode.querySelector('.play');v.controls=false;
  b.onclick=()=>{v.muted=false;v.volume=1;v.play().catch(()=>{b.hidden=true;v.controls=true})};
- v.addEventListener('play',()=>{b.hidden=true;v.controls=true;vs.forEach(o=>o!==v&&o.pause())});
+ v.addEventListener('play',()=>{if(b.classList.contains('gift')&&!b.hidden){b.classList.add('open');setTimeout(()=>{b.hidden=true;b.classList.remove('open')},1350)}else b.hidden=true;v.controls=true;vs.forEach(o=>o!==v&&o.pause())});
  v.addEventListener('ended',()=>{b.hidden=false;v.controls=false})});
 /* 몇 번 봤는지 세기: 숫자만 더하고 누구인지는 보내지 않아요. 한 기기에서 하루 한 번, 하니 휴대폰은 빼고 세요. */
 const API='https://csyyygamfimtzzyvxsti.supabase.co/rest/v1/rpc/',KEY='sb_publishable_8XIro-VgTZJArtJw4byWsQ_eouAnYBY';
