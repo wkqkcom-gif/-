@@ -66,7 +66,9 @@ function stopSong(){if(songBus){songBus.gain.setTargetAtTime(0,ac.currentTime,.0
 function set(m){clearTimeout(timer);clearTimeout(timer2);busy=false;target=null;stopSong();mode=m;for(const x of['free','find','song'])$('m-'+x).setAttribute('aria-pressed',x===m);
  if(m==='free')say('톡톡, 눌러 보세요');if(m==='find')next();if(m==='song'){audio();songBus=ac.createGain();songBus.gain.value=.9;songBus.connect(out);const d=song(ac,songBus,ac.currentTime+.1);say('예수 사랑하심을');timer=setTimeout(()=>set('free'),d*1000)}}
 $('m-free').onclick=()=>set('free');$('m-find').onclick=()=>mode==='find'?replay():set('find');$('m-song').onclick=()=>set(mode==='song'?'free':'song');
-$('go').onclick=()=>{$('start').hidden=true;sound('sun')};
+$('go').onclick=()=>{$('start').hidden=true;sound('sun');count()};
+// 몇 번 열었는지 숫자만 세요(누구인지는 보내지 않음). 한 기기에서 하루 한 번.
+function count(){try{const k='haeny-count:sound:open',d=new Date().toDateString();if(!location.hostname.endsWith('github.io')||location.search.includes('test')||localStorage.getItem('haeny-owner')||localStorage.getItem(k)===d)return;localStorage.setItem(k,d);fetch('https://csyyygamfimtzzyvxsti.supabase.co/rest/v1/rpc/log_story_view',{method:'POST',keepalive:true,headers:{'content-type':'application/json',apikey:'sb_publishable_8XIro-VgTZJArtJw4byWsQ_eouAnYBY'},body:'{"p_story":"sound","p_kind":"open"}'}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('inst').hidden=false});$('inst').onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;$('inst').hidden=true}};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
