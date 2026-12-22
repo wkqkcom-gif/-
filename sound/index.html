@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>소리 그림책, 노아의 방주</title>
+<title>소리 그림책, 톡톡 성경 이야기</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="누르면 소리가 나는 아기 성경 그림책. 노아의 방주 동물 소리와 찬양 오르골.">
-<meta property="og:title" content="소리 그림책, 노아의 방주"><meta property="og:description" content="누르면 소리가 나요. 어디서 소리가 날까?"><meta property="og:image" content="https://wkqkcom-gif.github.io/-/sound/icon-512.png">
+<meta name="description" content="누르면 소리가 나는 아기 성경 그림책. 아기 예수님 탄생 이야기, 노아의 방주, 찬양 오르골.">
+<meta property="og:title" content="소리 그림책, 톡톡 성경 이야기"><meta property="og:description" content="누르면 소리가 나요. 어디서 소리가 날까?"><meta property="og:image" content="https://wkqkcom-gif.github.io/-/sound/icon-512.png">
 <meta name="theme-color" content="#9ccfdb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="소리 그림책">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 @font-face{font-family:Jua;src:url(jua.woff2);font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
-body{background:linear-gradient(#9ccfdb 0 45%,#a3c284 62%);color:#46301f;font:20px/1.3 Jua,"Apple SD Gothic Neo",sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;word-break:keep-all}
+body{background:#9ccfdb;color:#46301f;font:20px/1.3 Jua,"Apple SD Gothic Neo",sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;word-break:keep-all}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:4px solid #b94f30;outline-offset:2px;border-radius:14px}
 #app{height:100dvh;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#say{height:58px;flex:none;display:flex;align-items:center;justify-content:center;font-size:25px;text-align:center;padding:0 12px}
-#stage{position:relative;width:min(100vw,calc((100dvh - 138px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.5));aspect-ratio:1080/1620;flex:none;background:url(bg.webp) center/100% auto;overflow:hidden;border-radius:18px}
+#say{height:58px;flex:none;display:flex;align-items:center;justify-content:center;font-size:25px;line-height:1.25;text-align:center;padding:0 12px;text-wrap:balance}#say.long{font-size:20px}
+#stage{position:relative;width:min(100vw,calc((100dvh - 138px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.5));aspect-ratio:1080/1620;flex:none;background-size:100% auto;overflow:hidden;border-radius:18px}
 #stage button{position:absolute}#stage img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none}
 .idle img{animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-2%) rotate(.8deg)}}
@@ -23,61 +23,73 @@ button:focus-visible,a:focus-visible{outline:4px solid #b94f30;outline-offset:2p
 @keyframes hop{30%{transform:translateY(-13%) scale(1.06,1.08)}60%{transform:translateY(0) scale(1.07,.93)}}
 .no img{animation:no .4s}
 @keyframes no{25%{transform:translateX(-4%)}75%{transform:translateX(4%)}}
-#rainbow img{opacity:.45;transition:opacity .4s}#rainbow.hit img{opacity:1;animation:none}
-#ark .o{position:absolute;inset:0;opacity:0;transition:opacity .15s}#ark.hit .o{opacity:1}
+[data-k=rainbow] img{opacity:.45;transition:opacity .4s}[data-k=rainbow].hit img{opacity:1;animation:none}
+[data-k=ark] .o{position:absolute;inset:0;opacity:0;transition:opacity .15s}[data-k=ark].hit .o{opacity:1}
 .drop{position:absolute;width:5px;height:22px;border-radius:3px;background:#5d86b3;opacity:0;animation:fall .8s linear;pointer-events:none}
 @keyframes fall{0%{opacity:.9}to{transform:translateY(420px);opacity:.2}}
 .heart{position:absolute!important;width:12%!important;animation:up 1.8s ease-out forwards;pointer-events:none}
 @keyframes up{0%{opacity:0;transform:scale(.4)}20%{opacity:1}to{opacity:0;transform:translateY(-260px) scale(1.2)}}
-nav{height:80px;flex:none;width:min(100vw,560px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 10px 12px}
-nav button{background:#fffaf0;border-radius:18px;min-height:52px;font-size:19px}
+nav{height:80px;flex:none;width:min(100vw,560px);display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 10px 12px}
+nav button{background:#fffaf0;color:#46301f;border-radius:18px;min-height:52px;font-size:clamp(16px,4.6vw,20px)}
 nav button[aria-pressed=true]{background:#b94f30;color:#fff}
 #songs{position:absolute;inset:0;z-index:3;background:#9ccfdbd9;display:flex;flex-direction:column;justify-content:center;gap:3%;padding:0 6%}
 #songs[hidden]{display:none}#songs p{margin:0;text-align:center;font-size:17px}
 #stage #songs button{position:static;display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:10px 16px;background:#fffaf0;border-radius:24px;font-size:24px;line-height:1.2;text-align:left}
 #songs img{width:64px!important;height:64px;object-fit:contain;flex:none}#songs small{display:block;font-size:16px;margin-top:3px}
 #stage #songs button[aria-pressed=true]{background:#b94f30;color:#fff}#songs button[aria-pressed=true] img{animation:bob 1.2s ease-in-out infinite}
-#start{position:fixed;inset:0;background:#9ccfdbf2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;z-index:5;overflow:auto}
-#start[hidden]{display:none}#start h1{margin:0;font-weight:400;font-size:36px;line-height:1.2}#start img{width:min(78vw,340px,48vh)}#start p{margin:0;font-size:18px;max-width:22em}
-#go{background:#b94f30;color:#fff;border-radius:24px;font-size:28px;padding:16px 44px}
+#start{position:fixed;inset:0;background:linear-gradient(#9ccfdb,#cfe3c0);z-index:5;overflow:auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom))}
+#start[hidden]{display:none}#start>*{max-width:560px;margin-left:auto;margin-right:auto}
+#start h1{margin:0 auto 2px;font-weight:400;font-size:36px;line-height:1.2;text-align:center}#start p{margin:0 auto;font-size:17px;text-align:center}
+#start h2{margin:22px auto 10px;font-weight:400;font-size:23px}
+.book{display:flex;align-items:center;gap:16px;width:100%;min-height:132px;margin-top:12px;padding:10px 18px 10px 10px;background:#fffaf0;border-radius:26px;text-align:left;font-size:25px;line-height:1.22}
+.book i{flex:none;width:126px;height:112px;border-radius:20px;display:grid;place-items:center;overflow:hidden}.book img{width:112px;height:100px;object-fit:contain}
+.book small{display:block;font-size:16px;margin-top:5px}.book em{display:inline-block;font-style:normal;font-size:16px;background:#b94f30;color:#fff;border-radius:12px;padding:2px 10px;margin-bottom:5px}
+.book:active{transform:scale(.98)}#foot{margin-top:20px!important;display:flex;flex-direction:column;align-items:center}
 .sub{font-size:18px;text-decoration:underline;text-underline-offset:4px;color:inherit;padding:8px;min-height:44px}
 @media(prefers-reduced-motion:reduce){.idle img,.hit img,.no img,#songs button[aria-pressed=true] img{animation:none}}
 </style></head><body>
 <div id="app"><div id="say" role="status" aria-live="polite">톡톡, 눌러 보세요</div>
 <div id="stage"></div>
-<nav><button id="m-free" aria-pressed="true">톡톡 놀이</button><button id="m-find" aria-pressed="false">소리 찾기</button><button id="m-song" aria-pressed="false">찬양 듣기</button></nav></div>
-<div id="start"><h1>소리 그림책<br>노아의 방주</h1><img src="ark.webp" alt=""><button id="go">시작하기</button>
-<p>엄마 아빠와 함께, 소리는 작게 시작해 주세요.</p><button class="sub" id="inst" hidden>홈 화면에 어플로 깔기</button><a class="sub" href="../bible/">성경동화 영상 보러 가기</a></div>
-<script src="sfx.js"></script><script src="../hymns.js"></script>
+<nav><button id="m-home">책장</button><button id="m-free" aria-pressed="true">톡톡 놀이</button><button id="m-find" aria-pressed="false">소리 찾기</button><button id="m-song" aria-pressed="false">찬양 듣기</button></nav></div>
+<div id="start"><h1>소리 그림책</h1><p>누르면 소리가 나요. 소리는 작게 시작해 주세요.</p><div id="shelf"></div>
+<div id="foot"><button class="sub" id="inst" hidden>홈 화면에 어플로 깔기</button><a class="sub" href="../bible/">성경동화 영상 보러 가기</a></div></div>
+<script src="books.js"></script><script src="sfx.js"></script><script src="../hymns.js"></script>
 <script>{
-// [소리 이름, 이름표, 왼쪽, 위, 너비] (1080x1620 기준)
-const THINGS=[['rainbow','무지개',40,190,1000],['sun','해님',830,20,220],['rain','비구름',30,40,330],['dove','비둘기',440,60,230],['door','방주 문',150,390,780],['hammer','노아 할아버지',10,830,330],['elephant','코끼리',610,850,460],['rabbit','토끼',350,1010,310],['sheep','양',30,1190,440],['lion','사자',600,1200,460]];
-const PIC={rain:'cloud',door:'ark',hammer:'noah'};
-const TXT={rainbow:'무지개 약속, 반짝반짝!',sun:'해님, 안녕!',rain:'주룩주룩, 비가 와요',dove:'구구구, 비둘기야!',door:'똑똑똑, 누구 있어요?',hammer:'뚝딱뚝딱, 방주를 지어요',elephant:'뿌우~ 코끼리도 탔네!',rabbit:'깡충깡충, 토끼도 탔네!',sheep:'메에~ 양도 탔네!',lion:'어흥! 사자도 탔네!'};
-const NAME=Object.fromEntries(THINGS.map(t=>[t[0],t[1]]));
-const $=i=>document.getElementById(i),stage=$('stage'),say=t=>$('say').textContent=t;
-let ac,out,mode='free',target=null,last=null,busy=false,songBus=null,timer=0,timer2=0,tick=0,cur=-1,today=[];
-for(const[k,n,x,y,w]of THINGS){const b=document.createElement('button');b.id=k==='door'?'ark':k;b.dataset.k=k;b.className='idle';b.setAttribute('aria-label',n);b.style.cssText=`left:${x/10.8}%;top:${y/16.2}%;width:${w/10.8}%`;const i=new Image();i.src=(PIC[k]||k)+'.webp';i.alt='';i.style.animationDelay=-x/200+'s';b.append(i);if(k==='door'){const o=new Image();o.src='arkopen.webp';o.alt='';o.className='o';b.append(o)}b.onclick=()=>tap(k,b);stage.append(b)}
-const songs=document.createElement('div');songs.id='songs';songs.hidden=true;stage.append(songs);
+const $=i=>document.getElementById(i),stage=$('stage'),say=t=>{$('say').textContent=t;$('say').classList.toggle('long',t.length>15)};
+let ac,out,mode='free',target=null,last=null,busy=false,songBus=null,timer=0,timer2=0,tick=0,cur=-1,today=[],book=null,T={},voice=null,vo={},turn=0;
+const songs=document.createElement('div');songs.id='songs';songs.hidden=true;
+// 책장: 시리즈 이야기는 새 것이 위로 와요.
+(()=>{let h='',sr='';const S=BOOKS.filter(b=>b.series),top=S.length?S.reduce((a,b)=>b.no>a.no?b:a):null;for(const b of[...S.sort((x,y)=>y.no-x.no),...BOOKS.filter(b=>!b.series)]){const g=b.series||'다른 이야기';if(g!==sr){h+=`<h2>${g}</h2>`;sr=g}
+ h+=`<button class="book" data-b="${b.id}"><i style="background:${b.body}"><img src="${b.dir+b.cover}.webp" alt=""></i><span>${b===top?'<em>새 이야기</em><br>':''}${b.title}<small>${b.no?b.no+'편, ':''}${b.verse}</small></span></button>`}
+ $('shelf').innerHTML=h+BOOKS.filter(b=>b.note).slice(0,1).map(b=>`<p style="margin-top:18px">${b.note}</p>`).join('')})();
+function open(b){book=b;vo={};last=null;T=Object.fromEntries(b.things.map(t=>[t[0],{name:t[1],sfx:t[5],txt:t[6],voice:t[7]}]));document.body.style.background=b.body;$('say').style.color=b.ink;stage.style.backgroundImage=`url(${b.dir}bg.webp)`;stage.replaceChildren();
+ for(const[k,n,x,y,w]of b.things){const e=document.createElement('button');e.dataset.k=k;e.className='idle';e.setAttribute('aria-label',n);e.style.cssText=`left:${x/10.8}%;top:${y/16.2}%;width:${w/10.8}%`;const i=new Image();i.src=b.dir+k+'.webp';i.alt='';i.style.animationDelay=-x/200+'s';e.append(i);if(k==='ark'){const o=new Image();o.src='arkopen.webp';o.alt='';o.className='o';e.append(o)}e.onclick=()=>tap(k,e);stage.append(e)}
+ stage.append(songs);audio();for(const t of b.things)if(t[7])load(t[0]);
+ $('start').hidden=true;set('free');SFX[b.start](ac,out,ac.currentTime+.03);count()}
+// 동화구연 목소리: 미리 받아 두고, 새로 누르면 앞 목소리는 멈춰요.
+const load=k=>vo[k]||(vo[k]=fetch(book.dir+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).catch(()=>null));
+function hush(){turn++;if(voice){try{voice.stop()}catch(e){}voice=null}}
+async function speak(k,wait){const me=turn,at=ac.currentTime+wait,b=await load(k);if(!b||me!==turn)return;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=1.5;s.buffer=b;s.connect(g);g.connect(out);s.start(Math.max(at,ac.currentTime));voice=s}
 function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;out=ac.createGain();out.gain.value=.6;out.connect(lim);lim.connect(ac.destination)}if(ac.state!=='running')ac.resume()}
-const sound=k=>{audio();return SFX[k](ac,out,ac.currentTime+.03)};
+const sound=k=>{audio();return SFX[T[k].sfx](ac,out,ac.currentTime+.03)};
 function react(b,c='hit'){b.classList.remove('hit','no');void b.offsetWidth;b.classList.add(c);clearTimeout(b.t);b.t=setTimeout(()=>b.classList.remove(c),c==='hit'?1500:450)}
 function rain(){for(let i=0;i<26;i++){const d=document.createElement('i');d.className='drop';d.style.cssText=`left:${2+Math.random()*32}%;top:13%;animation-delay:${Math.random()*2}s`;stage.append(d);setTimeout(()=>d.remove(),3000)}}
 function hearts(b){const s=stage.getBoundingClientRect(),r=b.getBoundingClientRect();for(let i=0;i<7;i++){const h=new Image();h.src='heart.webp';h.alt='';h.className='heart';h.style.left=(r.left-s.left+r.width*Math.random()*.8)/s.width*100+'%';h.style.top=(r.top-s.top+r.height*.25)/s.height*100+'%';h.style.animationDelay=i*.1+'s';stage.append(h);setTimeout(()=>h.remove(),2700)}}
 const replay=()=>{if(mode==='find'&&target&&!busy)sound(target)};
-function next(){const p=['elephant','rabbit','sheep','lion','dove','hammer','door'].filter(k=>k!==last);target=last=p[Math.floor(Math.random()*p.length)];busy=false;say('어디서 소리가 날까?');sound(target)}
-function tap(k,b){if(mode==='find'){if(busy)return;if(k===target){busy=true;clearTimeout(timer2);react(b);hearts(b);say(NAME[k]+', 찾았다!');sound('yay');timer=setTimeout(next,2700)}else{react(b,'no');say('여기는 '+NAME[k]+'! 다시 들어 볼까?');clearTimeout(timer2);timer2=setTimeout(replay,800)}return}
- react(b);say(TXT[k]);sound(k);if(k==='rain')rain()}
+function next(){const p=book.find.filter(k=>k!==last);target=last=p[Math.floor(Math.random()*p.length)];busy=false;say('어디서 소리가 날까?');sound(target)}
+function tap(k,b){if(mode==='find'){if(busy)return;if(k===target){busy=true;clearTimeout(timer2);react(b);hearts(b);say(T[k].name+', 찾았다!');SFX.yay(ac,out,ac.currentTime+.03);timer=setTimeout(next,2700)}else{react(b,'no');say('여기는 '+T[k].name+'! 다시 들어 볼까?');clearTimeout(timer2);timer2=setTimeout(replay,800)}return}
+ hush();react(b);say(T[k].txt);const d=sound(k);if(T[k].voice)speak(k,d);if(T[k].sfx==='rain')rain();if(T[k].sfx==='love')hearts(b)}
 function stopSong(){clearInterval(tick);cur=-1;if(songBus){songBus.gain.setTargetAtTime(0,ac.currentTime,.08);const s=songBus;setTimeout(()=>s.disconnect(),600);songBus=null}}
 // 찬양 듣기: 오늘의 3곡을 차례로 들려줘요. 끝나는 때는 소리 시계로 재서, 화면을 껐다 켜도 이어져요.
 function drawSongs(){songs.innerHTML='<p>오늘의 찬양 세 곡, 내일은 또 바뀌어요</p>'+today.map((h,i)=>`<button data-i="${i}" aria-pressed="${i===cur}"><img src="${['sun','dove','heart'][i]}.webp" alt=""><span>${h.t}<small>${i===cur?'듣는 중, 누르면 멈춰요':'찬송가 '+h.no+'장'}</small></span></button>`).join('')}
 function playSong(i){stopSong();audio();cur=i;songBus=ac.createGain();songBus.gain.value=.9;songBus.connect(out);const end=ac.currentTime+.1+hymn(ac,songBus,ac.currentTime+.1,today[i]);say(today[i].t);drawSongs();
  tick=setInterval(()=>{if(ac.currentTime<end)return;if(i<2)playSong(i+1);else{stopSong();say('또 듣고 싶은 찬양을 눌러요');drawSongs()}},200)}
 songs.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===cur){stopSong();say('듣고 싶은 찬양을 눌러요');drawSongs()}else playSong(i)};
-function set(m){clearTimeout(timer);clearTimeout(timer2);busy=false;target=null;stopSong();mode=m;songs.hidden=m!=='song';for(const x of['free','find','song'])$('m-'+x).setAttribute('aria-pressed',x===m);
+function set(m){clearTimeout(timer);clearTimeout(timer2);busy=false;target=null;stopSong();hush();mode=m;songs.hidden=m!=='song';for(const x of['free','find','song'])$('m-'+x).setAttribute('aria-pressed',x===m);
  if(m==='free')say('톡톡, 눌러 보세요');if(m==='find')next();if(m==='song'){today=todaySongs();playSong(0)}}
 $('m-free').onclick=()=>set('free');$('m-find').onclick=()=>mode==='find'?replay():set('find');$('m-song').onclick=()=>set(mode==='song'?'free':'song');
-$('go').onclick=()=>{$('start').hidden=true;sound('sun');count()};
+$('m-home').onclick=()=>{set('free');$('start').hidden=false};
+$('shelf').onclick=e=>{const b=e.target.closest('[data-b]');if(b)open(BOOKS.find(x=>x.id===b.dataset.b))};
 // 몇 번 열었는지 숫자만 세요(누구인지는 보내지 않음). 한 기기에서 하루 한 번.
 function count(){try{const k='haeny-count:sound:open',d=new Date().toDateString();if(!location.hostname.endsWith('github.io')||location.search.includes('test')||localStorage.getItem('haeny-owner')||localStorage.getItem(k)===d)return;localStorage.setItem(k,d);fetch('https://csyyygamfimtzzyvxsti.supabase.co/rest/v1/rpc/log_story_view',{method:'POST',keepalive:true,headers:{'content-type':'application/json',apikey:'sb_publishable_8XIro-VgTZJArtJw4byWsQ_eouAnYBY'},body:'{"p_story":"sound","p_kind":"open"}'}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});

@@ -8,6 +8,16 @@ function filt(c,to,type,f,q=1){const b=c.createBiquadFilter();b.type=type;b.freq
 function wob(c,param,t,d,rate,depth){const l=c.createOscillator(),g=c.createGain();l.frequency.value=rate;g.gain.value=depth;l.connect(g);g.connect(param);l.start(t);l.stop(t+d)}
 function bell(c,out,t,n,v=.3,d=1.8){[[1,1],[2,.33],[4.02,.14]].forEach(([m,a])=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*a,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d/(m**.6));g.connect(out);osc(c,g,'sine',t,d,[[0,midi(n)*m]])})}
 const SFX={
+star(c,o,t){[84,91,88,96,91,100].forEach((n,i)=>bell(c,o,t+i*.16,n,.27,1.5));return 1.9},
+love(c,o,t){[72,76,79,84].forEach((n,i)=>bell(c,o,t+i*.16,n,.24,1.8));[60,72,76].forEach(n=>bell(c,o,t+.75,n,.16,2));return 2},
+// 타박타박 걷는 소리
+steps(c,o,t){for(let i=0;i<6;i++){const s=t+i*.34,g=env(c,o,s,[[.006,.5],[.13,0]]);osc(c,g,'triangle',s,.15,[[0,i%2?250:210],[.1,i%2?130:110]]);const g2=env(c,o,s,[[.004,.3],[.07,0]]),n=noise(c);n.connect(filt(c,g2,'bandpass',i%2?1500:1250,1.2));n.start(s);n.stop(s+.09)}return 2.2},
+// 자장자장: 고요한 밤 첫 마디
+lullaby(c,o,t){[[0,79],[.66,81],[.88,79],[1.32,76]].forEach(([d,n])=>{bell(c,o,t+d,n,.27,1.9);bell(c,o,t+d,n-12,.08,1.6)});return 2.6},
+// 응애응애: 작고 부드러운 아기 울음
+baby(c,o,t){[[0,.62],[.82,.8]].forEach(([d,l])=>{const s=t+d,g=env(c,o,s,[[.07,.85],[l*.55,.7],[l,0]]);[[950,3.2],[1500,4],[3100,5]].forEach(([f,q],i)=>{const b=filt(c,g,'bandpass',f,q);if(i===0){b.frequency.setValueAtTime(600,s);b.frequency.linearRampToValueAtTime(1150,s+l*.4);b.frequency.linearRampToValueAtTime(800,s+l)}const k=osc(c,b,'sawtooth',s,l,[[0,390],[l*.35,510],[l,370]]);wob(c,k.frequency,s,l,7,9)})});return 1.8},
+// 바스락바스락 짚 소리
+hay(c,o,t){[0,.16,.27,.6,.74,.9].forEach((d,i)=>{for(let j=0;j<5;j++){const s=t+d+j*.022,g=env(c,o,s,[[.003,.8-(j%3)*.18],[.03,0]]),n=noise(c);n.connect(filt(c,filt(c,g,'highpass',1600,.5),'lowpass',4200+(i*j%4)*900,.7));n.start(s,(i*.31+j*.17)%1.5);n.stop(s+.045)}});return 1.2},
 elephant(c,o,t){const g=env(c,o,t,[[.06,.3],[.5,.4],[.95,.28],[1.25,0]]);const p=filt(c,g,'lowpass',2600,.7);[760,1500].forEach((f,i)=>{const b=filt(c,p,'bandpass',f,2.2);for(const k of[1,1.012]){const s=osc(c,b,'sawtooth',t,1.3,[[0,300*k],[.16,520*k],[.55,640*k],[1.25,390*k]]);wob(c,s.frequency,t,1.3,27,16)}});return 1.3},
 rabbit(c,o,t){[0,.24,.48].forEach((d,i)=>{const g=env(c,o,t+d,[[.012,.34],[.2,0]]);osc(c,g,'triangle',t+d,.22,[[0,260+i*50],[.16,640+i*90]])});return .8},
 sheep(c,o,t){[[0,.62],[.8,.75]].forEach(([d,l])=>{const g=env(c,o,t+d,[[.05,1.6],[l*.6,1.4],[l,0]]);const trem=c.createGain();trem.gain.value=.65;trem.connect(g);wob(c,trem.gain,t+d,l,8.5,.35);[[650,4],[1250,5],[2500,6]].forEach(([f,q])=>{const b=filt(c,trem,'bandpass',f,q);const s=osc(c,b,'sawtooth',t+d,l,[[0,330],[.12,365],[l,300]]);wob(c,s.frequency,t+d,l,8.5,14)})});return 1.6},
