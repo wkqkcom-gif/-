@@ -19,9 +19,19 @@ rain(c,o,t,d=3){const g=env(c,o,t,[[.5,.3],[d-.7,.3],[d,0]]);const n=noise(c);n.
 rainbow(c,o,t){[60,64,67,72,76,79,84].forEach((n,i)=>bell(c,o,t+i*.13,n,.26));return 2.2},
 sun(c,o,t){[72,76,79,84].forEach((n,i)=>bell(c,o,t+i*.09,n,.24,1.1));return 1.2},
 yay(c,o,t){[67,72,76,79].forEach((n,i)=>bell(c,o,t+i*.11,n,.3,1.4));[72,76,79].forEach(n=>bell(c,o,t+.5,n,.2,1.8));return 1.9}};
-// 예수 사랑하심을(새찬송가 563장): 1862년 W. B. 브래드버리 곡, 저작권 보호 기간이 지난 선율
-const SONG=[[67,1],[64,1],[64,1],[62,1],[64,1],[67,1],[67,2],[69,1],[69,1],[72,1],[69,1],[69,1],[67,1],[67,2],[67,1],[64,1],[64,1],[62,1],[64,1],[67,1],[67,2],[69,1],[69,1],[67,1],[60,1],[64,1],[62,1],[60,2],
-[67,2],[64,1],[67,1],[69,1],[72,3],[67,2],[64,1],[60,1],[64,1],[62,3],[67,2],[64,1],[67,1],[69,1],[72,3],[69,1],[67,1],[60,1],[64,1.5],[62,.5],[60,3]];
-const BASS=[0,0,5,0,0,0,5,0, 0,5,0,7,0,5,0,0];
-const BEAT=.56;
-function song(c,o,t){let b=0;for(const[n,d]of SONG){bell(c,o,t+b*BEAT,n+12,.26,1.9);b+=d}for(let i=0;i*4<b;i++){const r=48+BASS[i%16]-(BASS[i%16]>5?12:0)+(BASS[i%16]>5?0:0);[0,7,12,7].forEach((k,j)=>bell(c,o,t+(i*4+j)*BEAT,r+k+(j%2&&0),.09,1.3))}return b*BEAT+1.5}
+// 오늘의 3곡(곡은 ../hymns.js): 날짜로만 정해서 같은 날엔 어느 기기에서나 같은 곡이 나와요.
+// 어제 나온 곡은 뒤로 미루고 오래 안 나온 곡부터 골라서, 어제와 똑같은 3곡은 나오지 않아요.
+// 성탄 주간(12/18~25)에는 성탄 찬송 두 곡과 다른 찬송 한 곡이 나와요.
+const CAROLS=[109,115,123];
+function todaySongs(now=new Date()){
+ const last={},end=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,1))/864e5);let pick=[];
+ for(let d=0;d<=Math.max(end,0);d++){
+  let r=(d+1)*2654435761>>>0;const rnd=()=>{r=r+0x6D2B79F5>>>0;let x=Math.imul(r^r>>>15,1|r);x^=x+Math.imul(x^x>>>7,61|x);return((x^x>>>14)>>>0)/4294967296};
+  const md=new Date(Date.UTC(2026,11,1+d)).toISOString().slice(5,10),xmas=md>='12-18'&&md<='12-25';
+  const take=(pool,n)=>pool.map(h=>{const age=d-(last[h.no]??-9);return[age<2?rnd()*.1:Math.min(age,9)+rnd()*3,h]}).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
+  const carol=HYMNS.filter(h=>CAROLS.includes(h.no)),rest=HYMNS.filter(h=>!CAROLS.includes(h.no));
+  pick=xmas?[...take(carol,2),...take(rest,1)]:take(rest,3);
+  pick.forEach(h=>last[h.no]=d)}
+ return pick}
+// 한 곡을 오르골로 들려주고 걸리는 시간(초)을 돌려줘요. 긴 음에는 한 옥타브 아래를 작게 겹쳐요.
+function hymn(c,o,t,h){let b=0;for(const[n,d]of h.mel){if(n&&d>=1)bell(c,o,t+b*h.beat,n-12,.1,1.8);b+=d}return hymnSchedule(c,o,h,t)+1.5}

@@ -32,18 +32,23 @@ button:focus-visible,a:focus-visible{outline:4px solid #b94f30;outline-offset:2p
 nav{height:80px;flex:none;width:min(100vw,560px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 10px 12px}
 nav button{background:#fffaf0;border-radius:18px;min-height:52px;font-size:19px}
 nav button[aria-pressed=true]{background:#b94f30;color:#fff}
+#songs{position:absolute;inset:0;z-index:3;background:#9ccfdbd9;display:flex;flex-direction:column;justify-content:center;gap:3%;padding:0 6%}
+#songs[hidden]{display:none}#songs p{margin:0;text-align:center;font-size:17px}
+#stage #songs button{position:static;display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:10px 16px;background:#fffaf0;border-radius:24px;font-size:24px;line-height:1.2;text-align:left}
+#songs img{width:64px!important;height:64px;object-fit:contain;flex:none}#songs small{display:block;font-size:16px;margin-top:3px}
+#stage #songs button[aria-pressed=true]{background:#b94f30;color:#fff}#songs button[aria-pressed=true] img{animation:bob 1.2s ease-in-out infinite}
 #start{position:fixed;inset:0;background:#9ccfdbf2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;z-index:5;overflow:auto}
 #start[hidden]{display:none}#start h1{margin:0;font-weight:400;font-size:36px;line-height:1.2}#start img{width:min(78vw,340px,48vh)}#start p{margin:0;font-size:18px;max-width:22em}
 #go{background:#b94f30;color:#fff;border-radius:24px;font-size:28px;padding:16px 44px}
 .sub{font-size:18px;text-decoration:underline;text-underline-offset:4px;color:inherit;padding:8px;min-height:44px}
-@media(prefers-reduced-motion:reduce){.idle img,.hit img,.no img{animation:none}}
+@media(prefers-reduced-motion:reduce){.idle img,.hit img,.no img,#songs button[aria-pressed=true] img{animation:none}}
 </style></head><body>
 <div id="app"><div id="say" role="status" aria-live="polite">톡톡, 눌러 보세요</div>
 <div id="stage"></div>
 <nav><button id="m-free" aria-pressed="true">톡톡 놀이</button><button id="m-find" aria-pressed="false">소리 찾기</button><button id="m-song" aria-pressed="false">찬양 듣기</button></nav></div>
 <div id="start"><h1>소리 그림책<br>노아의 방주</h1><img src="ark.webp" alt=""><button id="go">시작하기</button>
 <p>엄마 아빠와 함께, 소리는 작게 시작해 주세요.</p><button class="sub" id="inst" hidden>홈 화면에 어플로 깔기</button><a class="sub" href="../bible/">성경동화 영상 보러 가기</a></div>
-<script src="sfx.js"></script>
+<script src="sfx.js"></script><script src="../hymns.js"></script>
 <script>{
 // [소리 이름, 이름표, 왼쪽, 위, 너비] (1080x1620 기준)
 const THINGS=[['rainbow','무지개',40,190,1000],['sun','해님',830,20,220],['rain','비구름',30,40,330],['dove','비둘기',440,60,230],['door','방주 문',150,390,780],['hammer','노아 할아버지',10,830,330],['elephant','코끼리',610,850,460],['rabbit','토끼',350,1010,310],['sheep','양',30,1190,440],['lion','사자',600,1200,460]];
@@ -51,8 +56,9 @@ const PIC={rain:'cloud',door:'ark',hammer:'noah'};
 const TXT={rainbow:'무지개 약속, 반짝반짝!',sun:'해님, 안녕!',rain:'주룩주룩, 비가 와요',dove:'구구구, 비둘기야!',door:'똑똑똑, 누구 있어요?',hammer:'뚝딱뚝딱, 방주를 지어요',elephant:'뿌우~ 코끼리도 탔네!',rabbit:'깡충깡충, 토끼도 탔네!',sheep:'메에~ 양도 탔네!',lion:'어흥! 사자도 탔네!'};
 const NAME=Object.fromEntries(THINGS.map(t=>[t[0],t[1]]));
 const $=i=>document.getElementById(i),stage=$('stage'),say=t=>$('say').textContent=t;
-let ac,out,mode='free',target=null,last=null,busy=false,songBus=null,timer=0,timer2=0;
+let ac,out,mode='free',target=null,last=null,busy=false,songBus=null,timer=0,timer2=0,tick=0,cur=-1,today=[];
 for(const[k,n,x,y,w]of THINGS){const b=document.createElement('button');b.id=k==='door'?'ark':k;b.dataset.k=k;b.className='idle';b.setAttribute('aria-label',n);b.style.cssText=`left:${x/10.8}%;top:${y/16.2}%;width:${w/10.8}%`;const i=new Image();i.src=(PIC[k]||k)+'.webp';i.alt='';i.style.animationDelay=-x/200+'s';b.append(i);if(k==='door'){const o=new Image();o.src='arkopen.webp';o.alt='';o.className='o';b.append(o)}b.onclick=()=>tap(k,b);stage.append(b)}
+const songs=document.createElement('div');songs.id='songs';songs.hidden=true;stage.append(songs);
 function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;out=ac.createGain();out.gain.value=.6;out.connect(lim);lim.connect(ac.destination)}if(ac.state!=='running')ac.resume()}
 const sound=k=>{audio();return SFX[k](ac,out,ac.currentTime+.03)};
 function react(b,c='hit'){b.classList.remove('hit','no');void b.offsetWidth;b.classList.add(c);clearTimeout(b.t);b.t=setTimeout(()=>b.classList.remove(c),c==='hit'?1500:450)}
@@ -62,9 +68,14 @@ const replay=()=>{if(mode==='find'&&target&&!busy)sound(target)};
 function next(){const p=['elephant','rabbit','sheep','lion','dove','hammer','door'].filter(k=>k!==last);target=last=p[Math.floor(Math.random()*p.length)];busy=false;say('어디서 소리가 날까?');sound(target)}
 function tap(k,b){if(mode==='find'){if(busy)return;if(k===target){busy=true;clearTimeout(timer2);react(b);hearts(b);say(NAME[k]+', 찾았다!');sound('yay');timer=setTimeout(next,2700)}else{react(b,'no');say('여기는 '+NAME[k]+'! 다시 들어 볼까?');clearTimeout(timer2);timer2=setTimeout(replay,800)}return}
  react(b);say(TXT[k]);sound(k);if(k==='rain')rain()}
-function stopSong(){if(songBus){songBus.gain.setTargetAtTime(0,ac.currentTime,.08);const s=songBus;setTimeout(()=>s.disconnect(),600);songBus=null}}
-function set(m){clearTimeout(timer);clearTimeout(timer2);busy=false;target=null;stopSong();mode=m;for(const x of['free','find','song'])$('m-'+x).setAttribute('aria-pressed',x===m);
- if(m==='free')say('톡톡, 눌러 보세요');if(m==='find')next();if(m==='song'){audio();songBus=ac.createGain();songBus.gain.value=.9;songBus.connect(out);const d=song(ac,songBus,ac.currentTime+.1);say('예수 사랑하심을');timer=setTimeout(()=>set('free'),d*1000)}}
+function stopSong(){clearInterval(tick);cur=-1;if(songBus){songBus.gain.setTargetAtTime(0,ac.currentTime,.08);const s=songBus;setTimeout(()=>s.disconnect(),600);songBus=null}}
+// 찬양 듣기: 오늘의 3곡을 차례로 들려줘요. 끝나는 때는 소리 시계로 재서, 화면을 껐다 켜도 이어져요.
+function drawSongs(){songs.innerHTML='<p>오늘의 찬양 세 곡, 내일은 또 바뀌어요</p>'+today.map((h,i)=>`<button data-i="${i}" aria-pressed="${i===cur}"><img src="${['sun','dove','heart'][i]}.webp" alt=""><span>${h.t}<small>${i===cur?'듣는 중, 누르면 멈춰요':'찬송가 '+h.no+'장'}</small></span></button>`).join('')}
+function playSong(i){stopSong();audio();cur=i;songBus=ac.createGain();songBus.gain.value=.9;songBus.connect(out);const end=ac.currentTime+.1+hymn(ac,songBus,ac.currentTime+.1,today[i]);say(today[i].t);drawSongs();
+ tick=setInterval(()=>{if(ac.currentTime<end)return;if(i<2)playSong(i+1);else{stopSong();say('또 듣고 싶은 찬양을 눌러요');drawSongs()}},200)}
+songs.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===cur){stopSong();say('듣고 싶은 찬양을 눌러요');drawSongs()}else playSong(i)};
+function set(m){clearTimeout(timer);clearTimeout(timer2);busy=false;target=null;stopSong();mode=m;songs.hidden=m!=='song';for(const x of['free','find','song'])$('m-'+x).setAttribute('aria-pressed',x===m);
+ if(m==='free')say('톡톡, 눌러 보세요');if(m==='find')next();if(m==='song'){today=todaySongs();playSong(0)}}
 $('m-free').onclick=()=>set('free');$('m-find').onclick=()=>mode==='find'?replay():set('find');$('m-song').onclick=()=>set(mode==='song'?'free':'song');
 $('go').onclick=()=>{$('start').hidden=true;sound('sun');count()};
 // 몇 번 열었는지 숫자만 세요(누구인지는 보내지 않음). 한 기기에서 하루 한 번.
