@@ -83,6 +83,7 @@ video{display:block;width:100%;aspect-ratio:4/5;border-radius:20px;background:va
 .app img{width:72px;height:72px;border-radius:16px}
 .app b{display:block;font-size:20px}
 .more{display:block;text-align:center;padding:12px;color:var(--soft)}
+.btn[hidden]{display:none}
 .btn.fill{background:var(--red);border-color:var(--red);color:#fff}
 footer{margin-top:48px;padding-top:24px;border-top:2px dashed var(--line)}
 footer p{margin:0 0 16px}
@@ -94,7 +95,8 @@ footer .btn+.btn{margin-top:10px}
 <main id="stories"></main>
 <footer>
 <p>새 이야기가 만들어지면 이 링크에 하나씩 더해 둘게요.</p>
-<button class="btn fill" id="share" type="button">다른 가정에 보내기</button>
+<!-- 하니 요청으로 숨김(12-22). 다시 켜려면 아래 hidden만 지우세요. -->
+<button class="btn fill" id="share" type="button" hidden>다른 가정에 보내기</button>
 <a class="btn" href="https://www.instagram.com/haeny_1004/">인스타 @haeny_1004</a>
 <p class="small">활동지가 안 열리면 화면 구석의 점 세 개(⋯)를 누르고 ‘외부 브라우저에서 열기’를 골라 주세요. 이야기 글은 성경 내용을 아이 눈높이로 쉽게 풀어 쓴 것이고, 말씀 구절은 개역개정이에요.</p>
 <p class="small">이 페이지는 하루에 몇 번 열리고 재생됐는지 숫자만 세요. 누가 봤는지는 ‘오늘 봤어요’에 직접 남긴 분만 알 수 있어요. 남긴 내용을 지우고 싶으면 인스타로 말해 주세요.</p>
