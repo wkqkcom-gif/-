@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>소리 그림책, 노아의 방주</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="누르면 소리가 나는 아기 성경 그림책. 노아의 방주 동물 소리와 찬양 오르골.">
+<meta property="og:title" content="소리 그림책, 노아의 방주"><meta property="og:description" content="누르면 소리가 나요. 어디서 소리가 날까?"><meta property="og:image" content="https://wkqkcom-gif.github.io/-/sound/icon-512.png">
+<meta name="theme-color" content="#9ccfdb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="소리 그림책">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:Jua;src:url(jua.woff2);font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:linear-gradient(#9ccfdb 0 45%,#a3c284 62%);color:#46301f;font:20px/1.3 Jua,"Apple SD Gothic Neo",sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;word-break:keep-all}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid #b94f30;outline-offset:2px;border-radius:14px}
+#app{height:100dvh;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#say{height:58px;flex:none;display:flex;align-items:center;justify-content:center;font-size:25px;text-align:center;padding:0 12px}
+#stage{position:relative;width:min(100vw,calc((100dvh - 138px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.5));aspect-ratio:1080/1620;flex:none;background:url(bg.webp) center/100% auto;overflow:hidden;border-radius:18px}
+#stage button{position:absolute}#stage img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none}
+.idle img{animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2%) rotate(.8deg)}}
+.hit img{animation:hop .55s ease-out 2;animation-delay:0s!important}
+@keyframes hop{30%{transform:translateY(-13%) scale(1.06,1.08)}60%{transform:translateY(0) scale(1.07,.93)}}
+.no img{animation:no .4s}
+@keyframes no{25%{transform:translateX(-4%)}75%{transform:translateX(4%)}}
+#rainbow img{opacity:.45;transition:opacity .4s}#rainbow.hit img{opacity:1;animation:none}
+#ark .o{position:absolute;inset:0;opacity:0;transition:opacity .15s}#ark.hit .o{opacity:1}
+.drop{position:absolute;width:5px;height:22px;border-radius:3px;background:#5d86b3;opacity:0;animation:fall .8s linear;pointer-events:none}
+@keyframes fall{0%{opacity:.9}to{transform:translateY(420px);opacity:.2}}
+.heart{position:absolute!important;width:12%!important;animation:up 1.8s ease-out forwards;pointer-events:none}
+@keyframes up{0%{opacity:0;transform:scale(.4)}20%{opacity:1}to{opacity:0;transform:translateY(-260px) scale(1.2)}}
+nav{height:80px;flex:none;width:min(100vw,560px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 10px 12px}
+nav button{background:#fffaf0;border-radius:18px;min-height:52px;font-size:19px}
+nav button[aria-pressed=true]{background:#b94f30;color:#fff}
+#start{position:fixed;inset:0;background:#9ccfdbf2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;z-index:5;overflow:auto}
+#start[hidden]{display:none}#start h1{margin:0;font-weight:400;font-size:36px;line-height:1.2}#start img{width:min(78vw,340px,48vh)}#start p{margin:0;font-size:18px;max-width:22em}
+#go{background:#b94f30;color:#fff;border-radius:24px;font-size:28px;padding:16px 44px}
+.sub{font-size:18px;text-decoration:underline;text-underline-offset:4px;color:inherit;padding:8px;min-height:44px}
+@media(prefers-reduced-motion:reduce){.idle img,.hit img,.no img{animation:none}}
+</style></head><body>
+<div id="app"><div id="say" role="status" aria-live="polite">톡톡, 눌러 보세요</div>
+<div id="stage"></div>
+<nav><button id="m-free" aria-pressed="true">톡톡 놀이</button><button id="m-find" aria-pressed="false">소리 찾기</button><button id="m-song" aria-pressed="false">찬양 듣기</button></nav></div>
+<div id="start"><h1>소리 그림책<br>노아의 방주</h1><img src="ark.webp" alt=""><button id="go">시작하기</button>
+<p>엄마 아빠와 함께, 소리는 작게 시작해 주세요.</p><button class="sub" id="inst" hidden>홈 화면에 어플로 깔기</button><a class="sub" href="../bible/">성경동화 영상 보러 가기</a></div>
+<script src="sfx.js"></script>
+<script>{
+// [소리 이름, 이름표, 왼쪽, 위, 너비] (1080x1620 기준)
+const THINGS=[['rainbow','무지개',40,190,1000],['sun','해님',830,20,220],['rain','비구름',30,40,330],['dove','비둘기',440,60,230],['door','방주 문',150,390,780],['hammer','노아 할아버지',10,830,330],['elephant','코끼리',610,850,460],['rabbit','토끼',350,1010,310],['sheep','양',30,1190,440],['lion','사자',600,1200,460]];
+const PIC={rain:'cloud',door:'ark',hammer:'noah'};
+const TXT={rainbow:'무지개 약속, 반짝반짝!',sun:'해님, 안녕!',rain:'주룩주룩, 비가 와요',dove:'구구구, 비둘기야!',door:'똑똑똑, 누구 있어요?',hammer:'뚝딱뚝딱, 방주를 지어요',elephant:'뿌우~ 코끼리도 탔네!',rabbit:'깡충깡충, 토끼도 탔네!',sheep:'메에~ 양도 탔네!',lion:'어흥! 사자도 탔네!'};
+const NAME=Object.fromEntries(THINGS.map(t=>[t[0],t[1]]));
+const $=i=>document.getElementById(i),stage=$('stage'),say=t=>$('say').textContent=t;
+let ac,out,mode='free',target=null,last=null,busy=false,songBus=null,timer=0,timer2=0;
+for(const[k,n,x,y,w]of THINGS){const b=document.createElement('button');b.id=k==='door'?'ark':k;b.dataset.k=k;b.className='idle';b.setAttribute('aria-label',n);b.style.cssText=`left:${x/10.8}%;top:${y/16.2}%;width:${w/10.8}%`;const i=new Image();i.src=(PIC[k]||k)+'.webp';i.alt='';i.style.animationDelay=-x/200+'s';b.append(i);if(k==='door'){const o=new Image();o.src='arkopen.webp';o.alt='';o.className='o';b.append(o)}b.onclick=()=>tap(k,b);stage.append(b)}
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;out=ac.createGain();out.gain.value=.6;out.connect(lim);lim.connect(ac.destination)}if(ac.state!=='running')ac.resume()}
+const sound=k=>{audio();return SFX[k](ac,out,ac.currentTime+.03)};
+function react(b,c='hit'){b.classList.remove('hit','no');void b.offsetWidth;b.classList.add(c);clearTimeout(b.t);b.t=setTimeout(()=>b.classList.remove(c),c==='hit'?1500:450)}
+function rain(){for(let i=0;i<26;i++){const d=document.createElement('i');d.className='drop';d.style.cssText=`left:${2+Math.random()*32}%;top:13%;animation-delay:${Math.random()*2}s`;stage.append(d);setTimeout(()=>d.remove(),3000)}}
+function hearts(b){const s=stage.getBoundingClientRect(),r=b.getBoundingClientRect();for(let i=0;i<7;i++){const h=new Image();h.src='heart.webp';h.alt='';h.className='heart';h.style.left=(r.left-s.left+r.width*Math.random()*.8)/s.width*100+'%';h.style.top=(r.top-s.top+r.height*.25)/s.height*100+'%';h.style.animationDelay=i*.1+'s';stage.append(h);setTimeout(()=>h.remove(),2700)}}
+const replay=()=>{if(mode==='find'&&target&&!busy)sound(target)};
+function next(){const p=['elephant','rabbit','sheep','lion','dove','hammer','door'].filter(k=>k!==last);target=last=p[Math.floor(Math.random()*p.length)];busy=false;say('어디서 소리가 날까?');sound(target)}
+function tap(k,b){if(mode==='find'){if(busy)return;if(k===target){busy=true;clearTimeout(timer2);react(b);hearts(b);say(NAME[k]+', 찾았다!');sound('yay');timer=setTimeout(next,2700)}else{react(b,'no');say('여기는 '+NAME[k]+'! 다시 들어 볼까?');clearTimeout(timer2);timer2=setTimeout(replay,800)}return}
+ react(b);say(TXT[k]);sound(k);if(k==='rain')rain()}
+function stopSong(){if(songBus){songBus.gain.setTargetAtTime(0,ac.currentTime,.08);const s=songBus;setTimeout(()=>s.disconnect(),600);songBus=null}}
+function set(m){clearTimeout(timer);clearTimeout(timer2);busy=false;target=null;stopSong();mode=m;for(const x of['free','find','song'])$('m-'+x).setAttribute('aria-pressed',x===m);
+ if(m==='free')say('톡톡, 눌러 보세요');if(m==='find')next();if(m==='song'){audio();songBus=ac.createGain();songBus.gain.value=.9;songBus.connect(out);const d=song(ac,songBus,ac.currentTime+.1);say('예수 사랑하심을');timer=setTimeout(()=>set('free'),d*1000)}}
+$('m-free').onclick=()=>set('free');$('m-find').onclick=()=>mode==='find'?replay():set('find');$('m-song').onclick=()=>set(mode==='song'?'free':'song');
+$('go').onclick=()=>{$('start').hidden=true;sound('sun')};
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('inst').hidden=false});$('inst').onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;$('inst').hidden=true}};
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
