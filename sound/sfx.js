@@ -8,6 +8,18 @@ function filt(c,to,type,f,q=1){const b=c.createBiquadFilter();b.type=type;b.freq
 function wob(c,param,t,d,rate,depth){const l=c.createOscillator(),g=c.createGain();l.frequency.value=rate;g.gain.value=depth;l.connect(g);g.connect(param);l.start(t);l.stop(t+d)}
 function bell(c,out,t,n,v=.3,d=1.8){[[1,1],[2,.33],[4.02,.14]].forEach(([m,a])=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*a,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d/(m**.6));g.connect(out);osc(c,g,'sine',t,d,[[0,midi(n)*m]])})}
 const SFX={
+// 천사: 위로 올라가는 반짝임
+angel(c,o,t){[67,72,76,79,84,88,91].forEach((n,i)=>bell(c,o,t+i*.1,n,.2,1.8));[72,76,79].forEach(n=>{const g=env(c,o,t+.5,[[.5,.07],[1.4,0]]);osc(c,g,'sine',t+.5,1.5,[[0,midi(n)]])});return 1.9},
+// 천사들의 노래: 여럿이 "아~" 하는 화음
+choir(c,o,t){[[0,[60,64,67,72]],[.9,[60,65,69,72]],[1.8,[60,64,67,76]]].forEach(([d,ns],j)=>ns.forEach((n,i)=>{const l=j===2?1.5:1,g=env(c,o,t+d,[[.18,.22],[l*.6,.18],[l,0]]);[[800,3],[1150,4]].forEach(([f,q])=>{const b=filt(c,g,'bandpass',f,q),s=osc(c,b,'sawtooth',t+d,l,[[0,midi(n)*(1+i*.002)]]);wob(c,s.frequency,t+d,l,5.2,midi(n)*.006)});bell(c,o,t+d,n+12,.06,1.4)}));return 3.2},
+// 지팡이 톡, 톡
+stick(c,o,t){[0,.42,.84].forEach(d=>{const s=t+d;[[430,.5,.12],[1030,.3,.07],[1760,.15,.04]].forEach(([f,v,l])=>{const g=env(c,o,s,[[.002,v],[l,0]]);osc(c,g,'sine',s,l+.02,[[0,f]])})});return 1.1},
+// 깜짝! 위로 휙 올라가는 소리
+gasp(c,o,t){const g=env(c,o,t,[[.03,.3],[.28,.3],[.42,0]]);osc(c,g,'triangle',t,.44,[[0,330],[.36,1250]]);bell(c,o,t+.46,91,.26,.8);bell(c,o,t+.6,96,.22,.9);return 1.2},
+// 후다닥 뛰는 소리
+run(c,o,t){for(let i=0;i<10;i++){const s=t+i*.13,g=env(c,o,s,[[.004,.5],[.09,0]]);osc(c,g,'triangle',s,.1,[[0,i%2?290:240],[.07,i%2?150:130]]);const g2=env(c,o,s,[[.003,.3],[.05,0]]),n=noise(c);n.connect(filt(c,g2,'bandpass',i%2?1700:1400,1.2));n.start(s);n.stop(s+.07)}return 1.5},
+// 타닥타닥 모닥불
+fire(c,o,t){const g=env(c,o,t,[[.3,.4],[1.7,.36],[2.2,0]]),n=noise(c);n.connect(filt(c,filt(c,g,'highpass',250,.5),'lowpass',900,.6));n.start(t);n.stop(t+2.2);[.1,.24,.31,.6,.72,.95,1.02,1.3,1.44,1.5,1.8].forEach((d,i)=>{const s=t+d,k=env(c,o,s,[[.001,1.6-(i%3)*.35],[.022,0]]),m=noise(c);m.connect(filt(c,k,'bandpass',1800+(i*7%5)*500,1.4));m.start(s,(i*.13)%1.5);m.stop(s+.03)});return 2.2},
 star(c,o,t){[84,91,88,96,91,100].forEach((n,i)=>bell(c,o,t+i*.16,n,.27,1.5));return 1.9},
 love(c,o,t){[72,76,79,84].forEach((n,i)=>bell(c,o,t+i*.16,n,.24,1.8));[60,72,76].forEach(n=>bell(c,o,t+.75,n,.16,2));return 2},
 // 타박타박 걷는 소리

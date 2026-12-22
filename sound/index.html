@@ -61,7 +61,7 @@ const songs=document.createElement('div');songs.id='songs';songs.hidden=true;
 // 책장: 시리즈 이야기는 새 것이 위로 와요.
 (()=>{let h='',sr='';const S=BOOKS.filter(b=>b.series),top=S.length?S.reduce((a,b)=>b.no>a.no?b:a):null;for(const b of[...S.sort((x,y)=>y.no-x.no),...BOOKS.filter(b=>!b.series)]){const g=b.series||'다른 이야기';if(g!==sr){h+=`<h2>${g}</h2>`;sr=g}
  h+=`<button class="book" data-b="${b.id}"><i style="background:${b.body}"><img src="${b.dir+b.cover}.webp" alt=""></i><span>${b===top?'<em>새 이야기</em><br>':''}${b.title}<small>${b.no?b.no+'편, ':''}${b.verse}</small></span></button>`}
- $('shelf').innerHTML=h+BOOKS.filter(b=>b.note).slice(0,1).map(b=>`<p style="margin-top:18px">${b.note}</p>`).join('')})();
+ $('shelf').innerHTML=h+(top?[top]:[]).map(b=>`<p style="margin-top:18px">${b.note}</p>`).join('')})();
 function open(b){book=b;vo={};last=null;T=Object.fromEntries(b.things.map(t=>[t[0],{name:t[1],sfx:t[5],txt:t[6],voice:t[7]}]));document.body.style.background=b.body;$('say').style.color=b.ink;stage.style.backgroundImage=`url(${b.dir}bg.webp)`;stage.replaceChildren();
  for(const[k,n,x,y,w]of b.things){const e=document.createElement('button');e.dataset.k=k;e.className='idle';e.setAttribute('aria-label',n);e.style.cssText=`left:${x/10.8}%;top:${y/16.2}%;width:${w/10.8}%`;const i=new Image();i.src=b.dir+k+'.webp';i.alt='';i.style.animationDelay=-x/200+'s';e.append(i);if(k==='ark'){const o=new Image();o.src='arkopen.webp';o.alt='';o.className='o';e.append(o)}e.onclick=()=>tap(k,e);stage.append(e)}
  stage.append(songs);audio();for(const t of b.things)if(t[7])load(t[0]);
