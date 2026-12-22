@@ -64,9 +64,9 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer;font-weight:800;col
  <section id="login">
   <h2>하니만 들어오는 곳이에요</h2>
   <form id="lf">
-   <label for="ig">인스타 아이디</label><input id="ig" value="haeny_1004" autocomplete="username" autocapitalize="off">
-   <label for="pin">비밀번호 (숫자 4자리)</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password">
-   <div class="btns"><button class="btn main" type="submit" id="go">들어가기</button><button class="btn" type="button" id="first">처음 한 번 만들기</button></div>
+   <label for="ig">인스타 아이디</label><input id="ig" autocomplete="username" autocapitalize="off">
+   <label for="pin">비밀번호</label><input id="pin" type="password" autocomplete="current-password">
+   <div class="btns"><button class="btn main" type="submit" id="go">들어가기</button></div>
    <p class="err" id="err" aria-live="polite"></p>
   </form>
  </section>
@@ -131,27 +131,20 @@ async function load(){
  const {data,error}=await SB.from('families').select('ig,fam_name,members,prayer,start,days,updated_at').order('updated_at',{ascending:false});
  if(error){$('status').textContent='불러오지 못했어요. 새로고침을 눌러 주세요.';return}
  const {data:me}=await SB.rpc('is_admin');
- if(!me){$('status').textContent='아직 관리자 확인 전이에요. 하니 계정으로 만들었다고 Claude에게 말해 주세요. 그 전에는 본인 기록만 보여요.'}
+ if(!me){$('status').innerHTML='아직 관리자 확인 전이에요. <a href="views.html">여기에서 긴 비밀번호를 먼저 만들어 주세요.</a>'}
  else $('status').textContent='방금 불러왔어요 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
  ROWS=data||[];render();
 }
 async function enter(user){$('login').classList.add('hidden');$('board').classList.remove('hidden');await load()}
+const pw=s=>/^\d{4}$/.test(s)?'haeny70-'+s:s;
 const mail=ig=>ig+'@ig.haeny70.app';
 $('lf').addEventListener('submit',async e=>{e.preventDefault();
  const ig=$('ig').value.trim().replace(/^@/,'').toLowerCase(),pin=$('pin').value.trim();
- if(!/^\d{4}$/.test(pin)){$('err').textContent='숫자 4자리를 넣어 주세요.';return}
- const {data,error}=await SB.auth.signInWithPassword({email:mail(ig),password:'haeny70-'+pin});
- if(error){$('err').textContent='아이디나 숫자 4자리가 맞지 않아요.';return}
+ if(!pin){$('err').textContent='비밀번호를 넣어 주세요.';return}
+ const {data,error}=await SB.auth.signInWithPassword({email:mail(ig),password:pw(pin)});
+ if(error){$('err').textContent='아이디나 비밀번호가 맞지 않아요.';return}
  $('err').textContent='';enter(data.user);
 });
-$('first').onclick=async()=>{
- const ig=$('ig').value.trim().replace(/^@/,'').toLowerCase(),pin=$('pin').value.trim();
- if(!/^\d{4}$/.test(pin)){$('err').textContent='쓸 숫자 4자리를 먼저 넣어 주세요.';return}
- const r=await fetch(URL_+'/functions/v1/signup',{method:'POST',headers:{'content-type':'application/json',apikey:KEY},body:JSON.stringify({ig,pin,admin:true})});
- const j=await r.json().catch(()=>({}));
- if(!r.ok){$('err').textContent=j.error==='exists'?'이미 만들어진 아이디예요. 들어가기를 눌러 주세요.':'만들지 못했어요. 잠시 뒤 다시 눌러 주세요.';return}
- $('err').textContent='만들었어요! 이제 들어가기를 눌러 주세요.';
-};
 $('q').addEventListener('input',render);
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render()});
 $('reload').onclick=load;
