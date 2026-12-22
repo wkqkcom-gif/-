@@ -113,6 +113,17 @@ details p{margin:6px 0 0;font-size:15px;color:var(--ink)}
 .err{color:#B3412A;font-weight:800;min-height:1.4em;margin-top:8px}
 .sync{font-size:13px;color:var(--soft);font-weight:700}
 .linkbtn{background:none;border:0;color:var(--soft);font:inherit;font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+.hy-sum{cursor:pointer;list-style:none;display:block;min-height:44px}
+.hy-sum::-webkit-details-marker{display:none}
+.hy-sum b{font-size:20px;font-weight:900;display:block}
+.hy-sum b::after{content:" ›";color:var(--acc)}
+details[open] .hy-sum b::after{content:" ⌄"}
+.hy-sum small{display:block;color:var(--soft);font-weight:700;font-size:14px}
+.hy-list{display:grid;gap:8px;margin-top:8px}
+.hy{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-height:64px}
+.hy .pl{width:44px;height:44px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-size:18px;font-weight:900}
+.hy.on{border-color:var(--acc)}.hy.on .pl{background:var(--acc);color:#fff}
+.hy b{font-size:17px}.hy small{display:block;color:var(--soft);font-weight:700;font-size:13px}
 </style></head><body>
 <header><div class="in">
  <div><h1>우리 아기<br>70일 가정 축복 챌린지</h1>
@@ -153,6 +164,14 @@ details p{margin:6px 0 0;font-size:15px;color:var(--ink)}
   <p class="sub" id="range"></p>
   <div class="steps" id="steps"></div>
   <p class="msg" id="msg"></p>
+ </section>
+ <section id="hymns">
+  <details>
+   <summary class="hy-sum"><b>찬송가 같이 부르기</b><small>참고용이에요. 찬양 한 곡 고를 때 필요하면 열어 보세요.</small></summary>
+   <p class="sub">오르골 소리로 천천히 선율만 나와요. 가사는 찬송가책이나 교회에서 쓰는 찬송가 앱을 같이 펴 주세요.</p>
+   <div class="hy-list" id="hy-list"></div>
+   <p class="note">저작권 기간이 끝난 옛 선율만 골랐어요. 장 번호는 새찬송가 기준이에요.</p>
+  </details>
  </section>
  <section>
   <h2>스토리에 나누기</h2>
@@ -382,6 +401,28 @@ $('logout').onclick=async()=>{try{await SB.auth.signOut()}catch(e){}USER=null;IG
 render();
 (async()=>{if(!SB){$('lg-err').textContent='연결이 안 돼요. 잠시 뒤 다시 열어 주세요.';return}
  const {data}=await SB.auth.getSession();if(data&&data.session)await afterLogin(data.session.user)})();
+}
+</script>
+<script>
+{
+// 오르골 소리는 브라우저가 직접 만들어요(녹음 파일 없음). 모두 저작권 기간이 끝난 옛 선율이에요.
+const HYMNS=[
+ {no:109,t:'고요한 밤 거룩한 밤',by:'프란츠 그루버 곡, 1818년',beat:.6,mel:[[79,1.5],[81,.5],[79,1],[76,3],[79,1.5],[81,.5],[79,1],[76,3],[86,2],[86,1],[83,3],[84,2],[84,1],[79,3],[81,2],[81,1],[84,1.5],[83,.5],[81,1],[79,1.5],[81,.5],[79,1],[76,3],[81,2],[81,1],[84,1.5],[83,.5],[81,1],[79,1.5],[81,.5],[79,1],[76,3],[86,2],[86,1],[89,1.5],[86,.5],[83,1],[84,3],[88,3],[84,1],[79,1],[76,1],[79,1.5],[77,.5],[74,1],[72,4]]},
+ {no:305,t:'나 같은 죄인 살리신',by:'미국 민요 선율, 1830년대',beat:.62,mel:[[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[67,2],[64,1],[62,2],[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[74,5],[71,1],[74,1.5],[71,.5],[74,.5],[71,.5],[67,2],[62,1],[64,1.5],[67,.5],[67,.5],[64,.5],[62,2],[62,1],[67,2],[71,.5],[67,.5],[71,2],[69,1],[67,5]]},
+ {no:563,t:'예수 사랑하심을',by:'W. B. 브래드버리 곡, 1862년',beat:.56,mel:[[67,1],[64,1],[64,1],[62,1],[64,1],[67,1],[67,2],[69,1],[69,1],[72,1],[69,1],[69,1],[67,1],[67,2],[67,1],[64,1],[64,1],[62,1],[64,1],[67,1],[67,2],[69,1],[69,1],[67,1],[60,1],[64,1],[62,1],[60,2],[67,2],[64,1],[67,1],[69,1],[72,3],[67,2],[64,1],[60,1],[64,1],[62,3],[67,2],[64,1],[67,1],[69,1],[72,3],[69,1],[67,1],[60,1],[64,1.5],[62,.5],[60,3]]}];
+const midi=n=>440*2**((n-69)/12);
+function bell(c,out,t,n,v,d){[[1,1],[2,.33],[4.02,.14]].forEach(([m,a])=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*a,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d/(m**.6));g.connect(out);const o=c.createOscillator();o.type='sine';o.frequency.value=midi(n)*m;o.connect(g);o.start(t);o.stop(t+d)})}
+let ctx=null,cur=-1,tm=null;
+const list=document.getElementById('hy-list');
+function draw(){list.innerHTML=HYMNS.map((h,i)=>`<button class="hy${i===cur?' on':''}" data-h="${i}" aria-pressed="${i===cur}"><span class="pl" aria-hidden="true">${i===cur?'■':'▶'}</span><span><b>${h.no}장 · ${h.t}</b><small>${i===cur?'듣는 중 · 한 번 더 누르면 멈춰요':h.by}</small></span></button>`).join('')}
+function stop(){clearTimeout(tm);if(ctx){try{ctx.close()}catch(e){}}ctx=null;cur=-1;draw()}
+function play(i){stop();const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+ ctx=new A();cur=i;draw();const h=HYMNS[i],out=ctx.createGain();out.gain.value=.8;out.connect(ctx.destination);
+ let b=0;const t0=ctx.currentTime+.15;for(const[n,d]of h.mel){bell(ctx,out,t0+b*h.beat,n,.28,Math.max(1.6,d*h.beat*1.6));b+=d}
+ tm=setTimeout(stop,(b*h.beat+2)*1000)}
+list.addEventListener('click',e=>{const x=e.target.closest('[data-h]');if(!x)return;const i=+x.dataset.h;i===cur?stop():play(i)});
+document.getElementById('hymns').addEventListener('toggle',e=>{if(!e.target.open)stop()},true);
+draw();
 }
 </script>
 </body></html>
