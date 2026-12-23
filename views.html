@@ -52,7 +52,7 @@ const SB=window.supabase.createClient('https://csyyygamfimtzzyvxsti.supabase.co'
 const pw=s=>/^\d{4}$/.test(s)?'haeny70-'+s:s;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=n=>new Date(Date.now()+9*36e5-n*864e5).toISOString().slice(0,10),md=d=>+d.slice(5,7)+'월 '+ +d.slice(8)+'일';
-let T={bible:'모음 페이지 들어옴',sound:'소리 그림책 열어 봄'};
+let T={bible:'모음 페이지 들어옴',sound:'성경 그림책 열어 봄'};
 // 이야기 제목은 모음 페이지의 STORIES에서 가져와서, 새 이야기도 저절로 이름이 나와요.
 async function titles(){try{const h=await(await fetch('bible/index.html',{cache:'no-cache'})).text(),m=h.match(/const STORIES=(\[[\s\S]*?\n\}?\]?\}?\]);/);
  for(const s of new Function('return '+m[1])())for(const v of s.versions)T[v.dir.replace(/\//g,'-')]=s.title+' ('+v.age+')'}catch(e){}}
