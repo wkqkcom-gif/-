@@ -20,6 +20,14 @@ gasp(c,o,t){const g=env(c,o,t,[[.03,.3],[.28,.3],[.42,0]]);osc(c,g,'triangle',t,
 run(c,o,t){for(let i=0;i<10;i++){const s=t+i*.13,g=env(c,o,s,[[.004,.5],[.09,0]]);osc(c,g,'triangle',s,.1,[[0,i%2?290:240],[.07,i%2?150:130]]);const g2=env(c,o,s,[[.003,.3],[.05,0]]),n=noise(c);n.connect(filt(c,g2,'bandpass',i%2?1700:1400,1.2));n.start(s);n.stop(s+.07)}return 1.5},
 // 타닥타닥 모닥불
 fire(c,o,t){const g=env(c,o,t,[[.3,.4],[1.7,.36],[2.2,0]]),n=noise(c);n.connect(filt(c,filt(c,g,'highpass',250,.5),'lowpass',900,.6));n.start(t);n.stop(t+2.2);[.1,.24,.31,.6,.72,.95,1.02,1.3,1.44,1.5,1.8].forEach((d,i)=>{const s=t+d,k=env(c,o,s,[[.001,1.6-(i%3)*.35],[.022,0]]),m=noise(c);m.connect(filt(c,k,'bandpass',1800+(i*7%5)*500,1.4));m.start(s,(i*.13)%1.5);m.stop(s+.03)});return 2.2},
+// 딸랑딸랑 낙타 방울
+camel(c,o,t){[0,.3,.6,.9,1.2,1.5].forEach((d,i)=>{bell(c,o,t+d,i%2?86:83,.2,.5);bell(c,o,t+d+.09,i%2?91:88,.12,.4);const g=env(c,o,t+d,[[.006,.35],[.12,0]]);osc(c,g,'triangle',t+d,.14,[[0,190],[.1,110]])});return 2},
+// 짤랑짤랑 황금
+coin(c,o,t){[0,.09,.2,.34,.52,.6].forEach((d,i)=>{[2637,4186,5274].forEach((f,j)=>{const g=env(c,o,t+d,[[.002,.13/(j+1)],[.22,0]]);osc(c,g,'sine',t+d,.24,[[0,f*(1+(i%3)*.06)]])});bell(c,o,t+d,88+(i%3)*3,.12,.5)});return 1.1},
+// 모락모락 향기: 부드럽게 올라가는 바람과 종소리
+scent(c,o,t){const g=env(c,o,t,[[.6,.3],[1.6,0]]),n=noise(c),b=filt(c,g,'bandpass',500,1.2);b.frequency.setValueAtTime(400,t);b.frequency.linearRampToValueAtTime(1500,t+1.5);n.connect(b);n.start(t);n.stop(t+1.6);[74,78,81,86].forEach((k,i)=>bell(c,o,t+.2+i*.28,k,.2,1.3));return 1.8},
+// 퐁퐁퐁 병 소리
+pour(c,o,t){[0,.2,.4,.62].forEach((d,i)=>{const g=env(c,o,t+d,[[.012,.42],[.16,0]]);osc(c,g,'sine',t+d,.18,[[0,300+i*50],[.13,620+i*90]])});bell(c,o,t+.85,84,.2,.9);return 1.4},
 star(c,o,t){[84,91,88,96,91,100].forEach((n,i)=>bell(c,o,t+i*.16,n,.27,1.5));return 1.9},
 love(c,o,t){[72,76,79,84].forEach((n,i)=>bell(c,o,t+i*.16,n,.24,1.8));[60,72,76].forEach(n=>bell(c,o,t+.75,n,.16,2));return 2},
 // 타박타박 걷는 소리
